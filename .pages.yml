@@ -110,7 +110,7 @@ content:
     icon: News01
     type: collection
     path: content/en/news
-    filename: { template: '{date}-{primary}.md', field: create }
+    filename: '{date}-{primary}.md'
     create: { label: Write an article }
     view:
       fields: [title, date, author, draft]
@@ -590,7 +590,7 @@ content:
     icon: File01
     type: collection
     path: content/en/pages
-    filename: { template: '{primary}.md', field: create }
+    filename: '{primary}.md'
     create: { label: Add a page }
     view:
       fields: [title, draft]
