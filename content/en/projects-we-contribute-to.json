@@ -1,0 +1,50 @@
+{
+  "seo": {
+    "title": "Projects We Contribute To",
+    "description": "European research and innovation projects that BRUDHI supports as a partner, contributor, advisor, and implementation expert."
+  },
+  "title": "Projects We Contribute To",
+  "text": "BRUDHI contributes expertise in digital health, interoperability, health data governance, artificial intelligence, implementation science, and health systems transformation through participation in leading European research and innovation projects.",
+  "intro": {
+    "title": "European Collaboration and Contribution",
+    "text": "Through strategic partnerships, BRUDHI supports European projects as an associated partner, contributor, advisor, and implementation expert, helping translate innovation into real-world impact."
+  },
+  "projects": [
+    {
+      "name": "CANDLE",
+      "tag": "Project Partner",
+      "subtitle": "AI for Advanced Cancer Care",
+      "text": "CANDLE is a Horizon Europe project focused on advancing AI-enabled cancer care through interoperable cancer data infrastructures, trusted analytics, and cross-border collaboration. The project aims to improve diagnosis, treatment planning, personalised care, and research through secure and responsible use of health data.",
+      "role": "👉 Role: Project Beneficiary",
+      "logo": "/images/logos/candle.png",
+      "link": {
+        "label": "Learn More →",
+        "url": "https://candle-project.eu/"
+      }
+    },
+    {
+      "name": "i2X",
+      "tag": "Associated Partner",
+      "subtitle": "Intelligent Implementation of Interoperability",
+      "text": "i2X explores innovative approaches to interoperability implementation across European health systems. The project supports the adoption of standards, data exchange frameworks, and practical implementation strategies that strengthen connected and patient-centred healthcare.",
+      "role": "👉 Role: Associated Partner",
+      "logo": "/images/logos/i2x.png",
+      "link": {
+        "label": "Learn More →",
+        "url": "https://www.uphillhealth.com/i2x"
+      }
+    },
+    {
+      "name": "SHAIPED",
+      "tag": "Associated Partner",
+      "subtitle": "Secure AI Pathways for Health Data",
+      "text": "SHAIPED supports the development of secure and trustworthy pathways for artificial intelligence in healthcare within the European Health Data Space. The project focuses on governance, compliance, health data access, and responsible deployment of AI technologies in clinical environments.",
+      "role": "👉 Role: Associated Partner",
+      "logo": "/images/logos/shaiped.png",
+      "link": {
+        "label": "Learn More →",
+        "url": "https://shaiped.eu/"
+      }
+    }
+  ]
+}

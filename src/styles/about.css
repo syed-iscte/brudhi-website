@@ -1,0 +1,387 @@
+.brudhi-about * {
+  box-sizing: border-box;
+}
+.brudhi-about {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 75px 24px;
+  font-family: Inter, Arial, sans-serif;
+  color: #111;
+  line-height: 1.7;
+}
+.brudhi-hero {
+  text-align: center;
+  margin-bottom: 55px;
+}
+.brudhi-hero h2 {
+  font-family: Poppins, Arial, sans-serif;
+  color: var(--brand);
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+.brudhi-hero p {
+  font-size: 21px;
+  max-width: 850px;
+  margin: 0 auto;
+  color: #333;
+}
+.brudhi-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 42px;
+  align-items: center;
+  margin-bottom: 55px;
+}
+.brudhi-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+.brudhi-card h3,
+.brudhi-section h2 {
+  color: var(--brand);
+  font-family: Poppins, Arial, sans-serif;
+  margin-top: 0;
+}
+.brudhi-card h3 {
+  font-size: 24px;
+}
+.brudhi-photo {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+.brudhi-highlight {
+  background: linear-gradient(135deg, #faf5fc, #ffffff);
+  border-left: 7px solid var(--brand);
+}
+.brudhi-objectives {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin: 28px 0 60px;
+}
+.brudhi-objective {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+}
+.brudhi-icon {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+.brudhi-objective h3 {
+  color: var(--brand);
+  font-size: 20px;
+  margin: 0 0 10px;
+  font-family: Poppins, Arial, sans-serif;
+}
+.brudhi-band {
+  background: var(--brand);
+  color: #fff;
+  border-radius: 22px;
+  padding: 38px;
+  margin: 50px 0;
+}
+.brudhi-band h2 {
+  font-family: Poppins, Arial, sans-serif;
+  color: #fff;
+  margin-top: 0;
+}
+.brudhi-band p {
+  color: #fff;
+}
+.brudhi-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+.brudhi-tag {
+  background: #f3e8f7;
+  color: var(--brand);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.brudhi-final {
+  background: #f7f2fa;
+  border-left: 7px solid var(--brand);
+  padding: 32px;
+  border-radius: 18px;
+  margin-top: 45px;
+}
+@media (max-width: 950px) {
+  .brudhi-grid-2,
+  .brudhi-objectives {
+    grid-template-columns: 1fr;
+  }
+  .brudhi-photo {
+    height: 300px;
+  }
+  .brudhi-hero h2 {
+    font-size: 32px;
+  }
+  .brudhi-hero p {
+    font-size: 18px;
+  }
+}
+.brudhi-about-hero {
+  position: relative;
+  min-height: 700px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 70px;
+}
+.brudhi-about-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(17, 24, 39, 0.85),
+    rgba(133, 23, 172, 0.65)
+  );
+}
+.brudhi-about-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 950px;
+  padding: 40px;
+  color: #fff;
+}
+.brudhi-kicker {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+}
+.brudhi-about-hero h1 {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 64px;
+  line-height: 1.1;
+  margin: 0 0 22px;
+  color: #fff;
+}
+.brudhi-about-hero p {
+  font-size: 22px;
+  max-width: 850px;
+  margin: 0 auto 35px;
+  color: #fff;
+}
+.brudhi-about-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brudhi-btn-primary {
+  background: var(--brand);
+  color: #fff !important;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.brudhi-btn-secondary {
+  background: #fff;
+  color: var(--brand) !important;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.brudhi-impact {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-bottom: 70px;
+}
+.brudhi-impact-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+}
+.impact-number {
+  font-size: 60px;
+  line-height: 1;
+  margin-bottom: 15px;
+}
+.impact-label {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .brudhi-about-hero {
+    height: auto;
+    padding: 90px 0;
+  }
+  .brudhi-about-hero h1 {
+    font-size: 42px;
+  }
+  .brudhi-about-hero p {
+    font-size: 18px;
+  }
+  .brudhi-impact {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .brudhi-impact {
+    grid-template-columns: 1fr;
+  }
+  .brudhi-about-hero h1 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 768px) {
+  .brudhi-about {
+    padding: 40px 18px;
+  }
+  .brudhi-about-hero {
+    height: auto;
+    min-height: 520px;
+    margin-bottom: 40px;
+    border-radius: 18px;
+  }
+  .brudhi-about-hero-content {
+    padding: 30px 20px;
+  }
+  .brudhi-kicker {
+    font-size: 12px;
+    padding: 8px 14px;
+  }
+  .brudhi-about-hero h1 {
+    font-size: 34px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .brudhi-about-hero p {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+  }
+  .brudhi-about-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .brudhi-btn-primary,
+  .brudhi-btn-secondary {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+  }
+  .brudhi-impact {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 45px;
+  }
+  .brudhi-impact-card {
+    padding: 22px 15px;
+  }
+  .impact-number {
+    font-size: 42px;
+  }
+  .impact-label {
+    font-size: 14px;
+  }
+  .brudhi-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 35px;
+  }
+  .brudhi-card {
+    padding: 22px;
+  }
+  .brudhi-card h3 {
+    font-size: 22px;
+  }
+  .brudhi-card p {
+    font-size: 16px;
+  }
+  .brudhi-photo {
+    height: 260px;
+  }
+  .brudhi-objectives {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 40px;
+  }
+  .brudhi-objective {
+    padding: 20px;
+  }
+  .brudhi-objective h3 {
+    font-size: 18px;
+  }
+  .brudhi-band {
+    padding: 28px 22px;
+    border-radius: 18px;
+  }
+  .brudhi-band h2 {
+    font-size: 28px;
+  }
+  .brudhi-band p {
+    font-size: 16px;
+  }
+  .brudhi-tags {
+    justify-content: center;
+  }
+  .brudhi-tag {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .brudhi-final {
+    padding: 24px;
+  }
+  .brudhi-final p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .brudhi-about {
+    padding: 30px 14px;
+  }
+  .brudhi-about-hero h1 {
+    font-size: 28px;
+  }
+  .brudhi-about-hero p {
+    font-size: 16px;
+  }
+  .brudhi-impact {
+    grid-template-columns: 1fr;
+  }
+  .impact-number {
+    font-size: 38px;
+  }
+  .brudhi-card,
+  .brudhi-objective {
+    padding: 18px;
+  }
+  .brudhi-band {
+    padding: 24px 18px;
+  }
+}

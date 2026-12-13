@@ -1,0 +1,224 @@
+.brudhi-article {
+  --navy: #1f3864;
+  --blue: #2e75b6;
+  --article-ink: #222222;
+  --grey: #5b5b5b;
+  --line: #d7e0ee;
+}
+.brudhi-article {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 8px 20px 40px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--article-ink);
+  line-height: 1.62;
+  font-size: 18px;
+}
+.brudhi-article h1 {
+  color: var(--navy);
+  font-size: 30px;
+  line-height: 1.25;
+  margin: 0 0 14px;
+  letter-spacing: -0.01em;
+}
+.brudhi-article .standfirst {
+  font-size: 20px;
+  color: var(--grey);
+  font-style: italic;
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+.brudhi-article .dateline {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  font-weight: 700;
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--line);
+}
+.brudhi-article h2 {
+  color: var(--navy);
+  font-size: 21px;
+  margin: 30px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.brudhi-article p {
+  margin: 0 0 16px;
+}
+.brudhi-article ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+.brudhi-article li {
+  margin: 0 0 9px;
+}
+.brudhi-article blockquote {
+  background: #f4f7fc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 4px 0 20px;
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.brudhi-article blockquote strong {
+  color: var(--navy);
+}
+.brudhi-article .about {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 2px solid var(--line);
+  font-size: 15.5px;
+  color: var(--grey);
+  font-style: italic;
+}
+.brudhi-article a {
+  color: var(--blue);
+}
+.brudhi-article .linkedin-link {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 10px 16px;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  font-style: normal;
+  font-weight: 700;
+  border-radius: 6px;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.brudhi-article .linkedin-link:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Pictures, quotes and documents inside articles */
+.brudhi-article,
+.brudhi-article * {
+  box-sizing: border-box;
+}
+.brudhi-article h3 {
+  color: var(--navy);
+  font-size: 19px;
+  margin: 24px 0 8px;
+}
+.brudhi-article img {
+  display: block;
+  height: auto;
+}
+.brudhi-article table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.brudhi-article th,
+.brudhi-article td {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  text-align: left;
+}
+.brudhi-article .document {
+  margin: 0 0 24px;
+  font-size: 16px;
+}
+.brudhi-article .document object {
+  display: block;
+  width: 100%;
+  height: 600px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.brudhi-article .document-download {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+}
+/* Phones and tablets cannot show PDFs inside a page, so they only get the link. */
+@media (max-width: 900px), (hover: none) {
+  .brudhi-article .document object {
+    display: none;
+  }
+}
+
+/* The list of other articles */
+.more-news {
+  box-sizing: border-box;
+  max-width: 800px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+}
+.more-news h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.more-news ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.more-news li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #cfcfcf;
+}
+.more-news h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.more-news a {
+  text-decoration: none;
+}
+.more-news a:hover {
+  text-decoration: underline;
+}
+.more-news time {
+  flex: 0 0 auto;
+  color: #686868;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .more-news li {
+    display: block;
+  }
+  .more-news time {
+    display: block;
+    margin-top: 6px;
+  }
+}
+
+/* Search results */
+.brudhi-article .search-results {
+  padding: 0;
+  list-style: none;
+}
+.search-results li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.search-results a {
+  font-size: 20px;
+}
+.search-results li p {
+  margin: 6px 0 0;
+  color: var(--grey);
+  font-size: 16px;
+}
+.brudhi-article blockquote p:last-child {
+  margin: 0;
+}

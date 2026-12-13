@@ -1,0 +1,104 @@
+{
+  "seo": {
+    "title": "Our Team",
+    "description": "At BRU_DHI – Digital Health International, our team brings together experts in healthcare, technology, research, and policy."
+  },
+  "hero": {
+    "label": "🧑‍⚕️ Our Team",
+    "title": "Meet the People Driving Digital Health Innovation",
+    "text": "At BRU_DHI – Digital Health International, our team brings together experts in healthcare, technology, research, and policy."
+  },
+  "leader": {
+    "label": "👨‍⚕️ Leadership",
+    "name": "Dr. Henrique Martins",
+    "role": "Director, BRU_DHI – Digital Health International",
+    "text": "Dr. Henrique Martins is a physician, professor, and internationally recognised leader in digital health.",
+    "photo": "/images/team/henrique-martins-photo.jpg",
+    "highlights": [
+      "Former President of SPMS",
+      "Co-Chair of the EU eHealth Network",
+      "Professor at ISCTE and Católica Lisbon",
+      "Expert in AI and Digital Health Governance",
+      "Leads European Research Projects"
+    ]
+  },
+  "members": {
+    "title": "👥 Our Team",
+    "text": "We are a multidisciplinary group combining expertise in research, project management, and digital health innovation.",
+    "people": [
+      {
+        "name": "Henrique Martins",
+        "role": "Director",
+        "photo": "/images/team/henrique-martins.jpg",
+        "linkedin": "https://www.linkedin.com/in/henrique-martins-eu/"
+      },
+      {
+        "name": "Simon Lewerenz",
+        "role": "Co-Principal Investigator\nXiA Project",
+        "photo": "/images/team/simon-lewerenz.jpg",
+        "linkedin": "https://www.linkedin.com/in/simon-lewerenz/"
+      },
+      {
+        "name": "Juliana Sá",
+        "role": "Researcher",
+        "photo": "/images/team/juliana-sa.jpg",
+        "linkedin": "https://www.linkedin.com/in/juliana-s%C3%A1-61a16963/"
+      },
+      {
+        "name": "Sérgio Dinis",
+        "role": "Project Manager",
+        "photo": "/images/team/sergio-dinis.jpg",
+        "linkedin": "https://www.linkedin.com/in/sérgio-dinis-1594588b/"
+      },
+      {
+        "name": "Abrar Syed Ahmed",
+        "role": "Digital Health Specialist",
+        "photo": "/images/team/abrar-syed-ahmed.jpg",
+        "linkedin": "https://www.linkedin.com/in/syedabrar5/"
+      },
+      {
+        "name": "Wuleta Lemma",
+        "role": "Investigating Scientist",
+        "photo": "/images/team/wuleta-lemma.jpg",
+        "linkedin": "https://www.linkedin.com/in/wuletalemma/"
+      },
+      {
+        "name": "Kimia Bajelan",
+        "role": "Research Assistant",
+        "photo": "/images/team/kimia-bajelan.jpg",
+        "linkedin": "https://www.linkedin.com/in/kimia-bajellan"
+      },
+      {
+        "name": "Beatriz Morais",
+        "role": "Researcher",
+        "photo": "/images/team/beatriz-morais.jpg",
+        "linkedin": "https://www.linkedin.com/in/beatriz-morais-929b6a200/"
+      },
+      {
+        "name": "Célia Moreira",
+        "role": "Researcher",
+        "photo": "/images/team/celia-moreira.jpg",
+        "linkedin": "https://www.linkedin.com/in/celia-moreira-93298855"
+      }
+    ]
+  },
+  "topics": {
+    "title": "🌍 What We Work On",
+    "text": "Our team collaborates across disciplines to address key challenges in healthcare.",
+    "items": [
+      "Digital Health Innovation & Transformation",
+      "Artificial Intelligence in Healthcare",
+      "Health Data & Interoperability",
+      "Policy, Governance & Strategy",
+      "Evaluation of Digital Health Systems"
+    ]
+  },
+  "callToAction": {
+    "title": "🤝 Partner With BRUDHI",
+    "text": "BRUDHI welcomes collaboration with universities, healthcare organisations, research institutes, policymakers, industry leaders, and innovators. Together, we advance digital health research, innovation, and international cooperation.",
+    "buttons": [
+      { "label": "Explore Our Projects", "url": "/projects/" },
+      { "label": "Get in Touch", "url": "/join/" }
+    ]
+  }
+}

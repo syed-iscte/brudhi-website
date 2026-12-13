@@ -1,0 +1,79 @@
+{
+  "seo": {
+    "title": "Past Projects",
+    "description": "Completed European and international projects that shaped BRU_DHI’s digital health, interoperability, and health data expertise."
+  },
+  "hero": {
+    "label": "📁 Past Projects",
+    "title": "Building on European and International Digital Health Experience",
+    "text": "BRU_DHI – Digital Health International builds on a strong track record of European and international funded projects. Our past work has advanced health data interoperability, digital health capacity, and the foundations for more connected and sustainable health data ecosystems.",
+    "buttons": [
+      {
+        "label": "Explore Past Projects",
+        "url": "#past-projects"
+      },
+      {
+        "label": "View Current Projects",
+        "url": "/projects/"
+      }
+    ]
+  },
+  "picture": {
+    "image": "/images/logos/xpandh.png",
+    "alt": "XpanDH logo"
+  },
+  "legacy": {
+    "label": "Our Legacy",
+    "title": "From Project Delivery to Long-Term Impact",
+    "text": "Our past projects helped shape the knowledge, networks, tools, and policy foundations that continue to inform our current European digital health work.",
+    "cards": [
+      {
+        "icon": "🌍",
+        "title": "European Collaboration",
+        "text": "We have contributed to pan-European networks connecting healthcare, research, policy, and digital health communities."
+      },
+      {
+        "icon": "🔗",
+        "title": "Interoperability Foundations",
+        "text": "Our past work supported practical implementation of European health data exchange and interoperability approaches."
+      },
+      {
+        "icon": "📈",
+        "title": "Sustainable Impact",
+        "text": "Project outcomes continue to support capacity building, standards adoption, and digital health transformation across Europe."
+      }
+    ]
+  },
+  "projects": {
+    "title": "Past European and International Projects",
+    "text": "A selection of completed funded initiatives that contributed to BRU_DHI’s digital health, interoperability, and health data expertise.",
+    "items": [
+      {
+        "name": "XpanDH",
+        "tag": "Coordinator",
+        "subtitle": "Expanding Digital Health through the European Electronic Health Record Exchange Format",
+        "text": "XpanDH was a pan-European Coordination and Support Action advancing interoperable digital health based on the European Electronic Health Record Exchange Format.",
+        "highlights": [
+          "Supported early adopters through a network-of-networks approach",
+          "Provided practical guidance for digital health interoperability",
+          "Contributed to the foundations of sustainable European Health Data Spaces"
+        ],
+        "logo": "/images/logos/xpandh.png",
+        "link": {
+          "label": "Learn More →",
+          "url": "https://xpandh-project.iscte-iul.pt"
+        }
+      }
+    ]
+  },
+  "callToAction": {
+    "title": "Continue the Journey With Us",
+    "text": "Our past projects provide the foundation for new collaborations in digital health, interoperability, AI-enabled healthcare, and European health data innovation.",
+    "buttons": [
+      {
+        "label": "Get in Touch",
+        "url": "/join/"
+      }
+    ]
+  }
+}

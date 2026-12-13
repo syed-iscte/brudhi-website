@@ -1,0 +1,76 @@
+{
+  "seo": {
+    "title": "European Projects",
+    "description": "BRU_DHI contributes to European projects that advance digital health, interoperability, and One Health."
+  },
+  "hero": {
+    "label": "🌍 European Projects",
+    "title": "Driving Digital Health Innovation Across Europe",
+    "text": "At BRU_DHI – Digital Health International, we contribute to cutting-edge European projects that advance digital health, interoperability, and One Health. Working alongside leading research institutions, policymakers, and industry partners, we transform innovative ideas into scalable, real-world solutions across Europe.",
+    "buttons": [
+      {
+        "label": "Projects We Coordinate & Lead",
+        "url": "/projects/european/we-lead/"
+      },
+      {
+        "label": "Work With Us",
+        "url": "/join/"
+      }
+    ]
+  },
+  "picture": {
+    "image": "/images/projects/european-visual.png",
+    "alt": "European digital health innovation"
+  },
+  "approach": {
+    "label": "🚀 Our Approach",
+    "title": "From Research to Real-World Impact",
+    "text": "We focus on translating research into tangible outcomes through European collaboration, applied research, and scalable digital health innovation.",
+    "cards": [
+      {
+        "title": "European Collaboration",
+        "text": "We work across academia, healthcare, public institutions, and industry to build strong European partnerships for digital health innovation."
+      },
+      {
+        "title": "Applied Research",
+        "text": "Our projects address real healthcare challenges, from interoperability and health data sharing to AI-enabled care and system transformation."
+      },
+      {
+        "title": "Scalable Impact",
+        "text": "We support solutions that inform policy, strengthen digital health systems, and generate practical value across Europe."
+      }
+    ]
+  },
+  "logos": [
+    {
+      "image": "/images/logos/xia.jpg",
+      "alt": "XiA logo"
+    },
+    {
+      "image": "/images/logos/xshare.png",
+      "alt": "XShare logo"
+    },
+    {
+      "image": "/images/logos/candle-large.png",
+      "alt": "CANDLE logo"
+    },
+    {
+      "image": "/images/logos/i2x.png",
+      "alt": "i2X logo"
+    },
+    {
+      "image": "/images/logos/shaiped.png",
+      "alt": "SHAIPED logo"
+    }
+  ],
+  "callToAction": {
+    "title": "🤝 Work With Us",
+    "text": "Interested in collaborating with BRUDHI? We welcome engagement from researchers, healthcare organisations, policymakers, industry partners, and innovators.",
+    "buttons": [
+      {
+        "label": "Get in Touch",
+        "url": "/join/"
+      }
+    ]
+  }
+}

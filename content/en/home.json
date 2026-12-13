@@ -1,0 +1,96 @@
+{
+  "seo": {
+    "title": "BRU_Digital Health International",
+    "description": "BRUDHI is a Lisbon-based digital health research and innovation initiative advancing interoperability, AI, One Health, and international collaboration."
+  },
+  "hero": {
+    "images": [
+      "/images/home/hero-lisbon-panorama.jpg",
+      "/images/home/hero-25-de-abril-bridge.jpg",
+      "/images/home/hero-santa-justa-lift.jpg"
+    ],
+    "title": "Connecting people, systems, and research through digital health innovation.",
+    "text": "BRUDHI is a Lisbon-based digital health research and innovation initiative advancing interoperability, AI, One Health, and international collaboration.",
+    "buttons": [
+      { "label": "Explore Projects", "url": "/projects/" },
+      { "label": "Knowledge Repository", "url": "/knowledge/" },
+      { "label": "Join Our Network", "url": "/join/" }
+    ]
+  },
+  "about": {
+    "image": "/images/home/office.jpg",
+    "alt": "BRUDHI office",
+    "title": "Based in Lisbon. Connected globally.",
+    "paragraphs": [
+      "BRUDHI brings together digital health, implementation science, AI, policy, interoperability, and international collaboration to support health systems transformation.",
+      "From Lisbon to global partnerships, BRUDHI works at the intersection of technology, research, ethics, and real-world implementation."
+    ],
+    "button": { "label": "About BRUDHI", "url": "/about/" }
+  },
+  "explore": {
+    "title": "Explore BRUDHI",
+    "text": "Discover BRUDHI’s projects, collaborations, resources, and opportunities.",
+    "cards": [
+      {
+        "label": "KNOWLEDGE",
+        "title": "Knowledge Repository",
+        "text": "Reports, evidence synthesis, guidelines, and digital health resources.",
+        "action": "Open Repository →",
+        "url": "/knowledge/",
+        "image": "/images/home/card-knowledge.jpg"
+      },
+      {
+        "label": "PROJECTS",
+        "title": "Projects",
+        "text": "European, international, national, and emerging BRUDHI initiatives.",
+        "action": "Explore Projects →",
+        "url": "/projects/",
+        "image": "/images/home/card-projects.jpg"
+      },
+      {
+        "label": "NETWORK",
+        "title": "Join Our Network",
+        "text": "Collaborate as a researcher, student, partner, or visiting scholar.",
+        "action": "Join Us →",
+        "url": "/join/",
+        "image": "/images/home/card-network.jpg"
+      },
+      {
+        "label": "UPDATES",
+        "title": "News & Updates",
+        "text": "Events, publications, project updates, and collaboration opportunities.",
+        "action": "Follow BRUDHI →",
+        "url": "https://www.linkedin.com/company/bru-dhi",
+        "image": "/images/home/card-news.jpg"
+      }
+    ]
+  },
+  "globalHealthRecord": {
+    "title": "🌍 Global Health Record",
+    "text": "BRUDHI contributes to advancing globally interoperable health records supporting ethical, secure, and cross-border continuity of care.",
+    "button": { "label": "Explore Global Health Record Work", "url": "/projects/" },
+    "image": "/images/home/global-health-record.jpg",
+    "alt": "Global Health Record"
+  },
+  "news": {
+    "title": "Latest News & Updates",
+    "text": "Follow BRUDHI’s latest activities, collaborations, and research developments.",
+    "cards": [
+      {
+        "label": "EUROPE",
+        "title": "Digital Health Collaboration",
+        "text": "Supporting interoperability, digital health policy, and international collaboration across Europe."
+      },
+      {
+        "label": "RESEARCH",
+        "title": "AI and Health Systems Innovation",
+        "text": "Research supporting trustworthy AI, governance, and digital transformation in health."
+      },
+      {
+        "label": "GLOBAL",
+        "title": "International Partnerships",
+        "text": "Connecting researchers, universities, policymakers, and innovators worldwide."
+      }
+    ]
+  }
+}

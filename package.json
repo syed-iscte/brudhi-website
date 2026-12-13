@@ -1,0 +1,27 @@
+{
+  "name": "brudhi-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website of BRUDHI (BRU Digital Health International), built from the JSON and Markdown files in content/",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node scripts/dev.ts",
+    "check": "node src/build.ts --check",
+    "build": "npm run typecheck && node src/build.ts",
+    "typecheck": "tsc --noEmit",
+    "new-language": "node scripts/new-language.ts"
+  },
+  "dependencies": {
+    "marked": "^18.4.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "items": [
+    { "label": "Home", "url": "/" },
+    {
+      "label": "About",
+      "url": "/about/",
+      "children": [{ "label": "Our Team", "url": "/about/our-team/" }]
+    },
+    {
+      "label": "Projects",
+      "url": "/projects/",
+      "children": [
+        {
+          "label": "European Projects",
+          "url": "/projects/european/",
+          "children": [
+            { "label": "Projects We Coordinate & Lead", "url": "/projects/european/we-lead/" },
+            { "label": "Projects We Contribute To", "url": "/projects/european/we-contribute-to/" }
+          ]
+        },
+        { "label": "Past Projects", "url": "/projects/past/" }
+      ]
+    },
+    { "label": "Knowledge Repository", "url": "/knowledge/" },
+    { "label": "News", "url": "/news/" },
+    { "label": "Join Us", "url": "/join/" }
+  ]
+}

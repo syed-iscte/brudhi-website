@@ -1,0 +1,66 @@
+{
+  "seo": {
+    "title": "Projects We Coordinate & Lead",
+    "description": "European projects where BRU_DHI serves as Project Coordinator, Work Package Leader, or plays a key leadership role."
+  },
+  "hero": {
+    "label": "🌍 European Leadership Portfolio",
+    "title": "Projects We Coordinate & Lead",
+    "text": "BRU_DHI takes a leadership role in European initiatives that advance digital health, interoperability, workforce development, and health data innovation. As project coordinators and work package leaders, we help shape strategy, implementation, and impact across Europe.",
+    "buttons": [
+      {
+        "label": "Explore Projects",
+        "url": "#projects"
+      },
+      {
+        "label": "Back to European Projects",
+        "url": "/projects/european/"
+      }
+    ]
+  },
+  "picture": {
+    "image": "/images/projects/european-visual.png",
+    "alt": "European leadership projects"
+  },
+  "projects": {
+    "label": "Leadership Portfolio",
+    "title": "European Projects We Lead",
+    "text": "Projects where BRU_DHI serves as Project Coordinator, Work Package Leader, or plays a key leadership role in delivering European innovation.",
+    "items": [
+      {
+        "name": "XiA",
+        "tag": "Project Coordinator",
+        "subtitle": "Xpanding Innovative Alliance for Interoperability Skills",
+        "text": "XiA addresses the growing digital health interoperability skills gap across Europe by developing innovative education, training, and workforce capacity-building programmes for healthcare and technology professionals.",
+        "role": "👉 BRU_DHI Role: Project Coordinator",
+        "logo": "/images/logos/xia.jpg",
+        "link": {
+          "label": "Learn More →",
+          "url": "https://xia-project.iscte-iul.pt"
+        }
+      },
+      {
+        "name": "XShare",
+        "tag": "Work Package Leader",
+        "subtitle": "Enabling the European Health Data Space",
+        "text": "XShare supports the implementation of the European Health Data Space by advancing cross-border health data exchange, interoperability standards, and trusted health data sharing across Europe.",
+        "role": "👉 BRU_DHI Role: Work Package Leader",
+        "logo": "/images/logos/xshare.png",
+        "link": {
+          "label": "Learn More →",
+          "url": "https://xshare-project.eu"
+        }
+      }
+    ]
+  },
+  "callToAction": {
+    "title": "Partner With Us",
+    "text": "We actively seek collaborations with research institutions, healthcare organisations, industry partners, policymakers, and innovators to shape the future of digital health across Europe.",
+    "buttons": [
+      {
+        "label": "Collaborate With Us",
+        "url": "/join/"
+      }
+    ]
+  }
+}

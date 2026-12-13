@@ -1,0 +1,691 @@
+# The visual editor (https://app.pagescms.org): which forms your colleagues see.
+# The texts themselves are in content/. The README explains how to use the editor.
+#
+# The fields must match src/schema.ts, so change both files together.
+# content/site.json is left out on purpose. It decides, for example, where the messages of the
+# Join form go, so only people with access to this repository can change it.
+
+media:
+  - name: images
+    label: Pictures
+    input: public/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp, gif]
+    rename: safe
+    maxsize: 1MB
+  - name: documents
+    label: Documents
+    input: public/documents
+    output: /documents
+    extensions: [pdf]
+    rename: safe
+    maxsize: 20MB
+
+settings:
+  content:
+    # Keeps anything in a file that has no field below.
+    merge: true
+
+# Groups of fields that appear in several forms.
+components:
+  seo:
+    type: object
+    label: Google and social media
+    fields:
+      - { name: title, label: Page title, type: string, required: true }
+      - name: description
+        label: Description
+        type: text
+        required: true
+        description: One or two sentences. Google shows them under the title.
+
+  link:
+    type: string
+    label: Link
+    pattern:
+      regex: '^(/|#|https?://|mailto:|tel:)'
+      message: Start with "/" for a page on this website, or with "https://" for another website.
+    description: 'For a page on this website: `/about/our-team/`. For another website: `https://...`'
+
+  button:
+    type: object
+    label: Button
+    fields:
+      - { name: label, label: Text on the button, type: string, required: true }
+      - { name: url, component: link, required: true }
+
+  buttons:
+    type: object
+    label: Buttons
+    list: { collapsible: { collapsed: true, summary: '{label}' } }
+    fields:
+      - { name: label, label: Text on the button, type: string, required: true }
+      - { name: url, component: link, required: true }
+
+  picture:
+    type: image
+    label: Picture
+    description: At most 1 MB. [Squoosh](https://squoosh.app) shrinks pictures for free.
+    options: { media: images }
+
+  alt:
+    type: string
+    label: Description of the picture
+    description: Read aloud to blind visitors. Write what the picture shows.
+
+  cards:
+    type: object
+    label: Cards
+    list: { collapsible: { collapsed: true, summary: '{title}' } }
+    fields:
+      - { name: icon, label: Icon, type: string, description: 'One emoji, or leave it empty.' }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: text, label: Text, type: text, required: true }
+
+  projects:
+    type: object
+    label: Projects
+    list: { collapsible: { collapsed: true, summary: '{name}' } }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: tag, label: Label above the name, type: string, required: true }
+      - { name: subtitle, label: Full name or subtitle, type: string, required: true }
+      - { name: text, label: Text, type: text, required: true }
+      - { name: role, label: Our role, type: string }
+      - { name: highlights, label: Highlights, type: string, list: true }
+      - { name: logo, component: picture, label: Logo, required: true }
+      - { name: link, component: button, label: Link to the project }
+
+  callToAction:
+    type: object
+    label: Coloured block at the bottom
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: text, label: Text, type: text, required: true }
+      - { name: buttons, component: buttons }
+
+content:
+  - name: news
+    label: News articles
+    icon: News01
+    type: collection
+    path: content/en/news
+    filename: { template: '{date}-{primary}.md', field: create }
+    create: { label: Write an article }
+    view:
+      fields: [title, date, author, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, summary]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+        description: Switch this on to keep the article off the website.
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: location, label: Place, type: string }
+      - { name: author, label: Author, type: string }
+      - { name: summary, label: Summary, type: text, description: Shown in italics under the title. }
+      - { name: image, component: picture, label: Picture at the top }
+      - { name: imageAlt, component: alt }
+      - name: body
+        label: Article
+        type: rich-text
+        required: true
+        description: >-
+          A quote appears in a light blue box. To show a PDF, upload it under Documents, and add a
+          link to `/documents/name-of-the-file.pdf` on a line of its own.
+        options: { media: images, path: public/images/news }
+      - { name: link, component: link, label: Link of the button at the end }
+      - { name: linkLabel, label: Text on that button, type: string }
+
+  - name: pages
+    label: Website pages
+    type: group
+    items:
+      - name: home
+        label: Home
+        icon: Home01
+        type: file
+        path: content/en/home.json
+        operations: false
+        fields:
+          - name: hero
+            label: Top of the page
+            type: object
+            fields:
+              - name: images
+                label: Slideshow
+                type: image
+                required: true
+                options: { media: images, path: public/images/home, multiple: true }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: buttons, component: buttons }
+          - name: about
+            label: About block
+            type: object
+            fields:
+              - { name: image, component: picture, required: true }
+              - { name: alt, component: alt, required: true }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: paragraphs, label: Paragraphs, type: text, list: { min: 1 }, required: true }
+              - { name: button, component: button }
+          - name: explore
+            label: Explore BRUDHI
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - name: cards
+                label: Cards
+                type: object
+                list: { collapsible: { collapsed: true, summary: '{title}' } }
+                fields:
+                  - { name: label, label: Label above the title, type: string, required: true }
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: text, label: Text, type: text, required: true }
+                  - { name: action, label: Text of the link, type: string, required: true }
+                  - { name: url, component: link, required: true }
+                  - { name: image, component: picture, required: true }
+          - name: globalHealthRecord
+            label: Global Health Record
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: button, component: button }
+              - { name: image, component: picture, required: true }
+              - { name: alt, component: alt, required: true }
+          - name: news
+            label: Latest News & Updates
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - name: cards
+                label: Cards
+                type: object
+                list: { collapsible: { collapsed: true, summary: '{title}' } }
+                fields:
+                  - { name: label, label: Label above the title, type: string, required: true }
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: text, label: Text, type: text, required: true }
+                  - { name: url, component: link }
+          - { name: seo, component: seo }
+
+      - name: about
+        label: About
+        icon: InformationCircle
+        type: file
+        path: content/en/about.json
+        operations: false
+        fields:
+          - name: hero
+            label: Top of the page
+            type: object
+            fields:
+              - { name: label, label: Label above the title, type: string, required: true }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: image, component: picture, required: true }
+              - { name: buttons, component: buttons }
+          - name: focusAreas
+            label: Focus areas
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{label}' } }
+            fields:
+              - { name: icon, label: Icon, type: string, required: true, description: One emoji. }
+              - { name: label, label: Text, type: string, required: true }
+          - name: whoWeAre
+            label: Who We Are
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: paragraphs, label: Paragraphs, type: text, list: { min: 1 }, required: true }
+              - { name: image, component: picture, required: true }
+              - { name: alt, component: alt, required: true }
+          - { name: missionAndVision, component: cards, label: Mission and Vision }
+          - name: objectives
+            label: Strategic Objectives
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: items, component: cards, label: Objectives }
+          - name: positioning
+            label: International Positioning
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: tags, label: Tags, type: string, list: true }
+          - { name: partnerships, component: cards, label: Partnerships }
+          - name: commitment
+            label: Our Commitment
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+          - { name: seo, component: seo }
+
+      - name: team
+        label: Our Team
+        icon: UserGroup
+        type: file
+        path: content/en/team.json
+        operations: false
+        fields:
+          - name: members
+            label: Team members
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - name: people
+                label: People
+                type: object
+                list: { collapsible: { collapsed: true, summary: '{name}' } }
+                fields:
+                  - { name: name, label: Name, type: string, required: true }
+                  - name: role
+                    label: Role
+                    type: text
+                    required: true
+                    description: Press Enter to start a second line.
+                  - name: photo
+                    label: Photo
+                    type: image
+                    required: true
+                    description: A square photo, about 480 by 480 pixels and at most 1 MB.
+                    options: { media: images, path: public/images/team }
+                  - { name: linkedin, component: link, label: LinkedIn }
+          - name: leader
+            label: Leadership
+            type: object
+            fields:
+              - { name: label, label: Label above the name, type: string, required: true }
+              - { name: name, label: Name, type: string, required: true }
+              - { name: role, label: Role, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - name: photo
+                label: Photo
+                type: image
+                required: true
+                options: { media: images, path: public/images/team }
+              - { name: highlights, label: Highlights, type: string, list: true }
+          - name: hero
+            label: Top of the page
+            type: object
+            fields:
+              - { name: label, label: Label above the title, type: string, required: true }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+          - name: topics
+            label: What We Work On
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: items, label: Topics, type: string, list: true }
+          - { name: callToAction, component: callToAction }
+          - { name: seo, component: seo }
+
+      - name: projects-overview
+        label: Projects
+        icon: Folder01
+        type: file
+        path: content/en/projects.json
+        operations: false
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+          - name: intro
+            label: Introduction
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+          - name: areas
+            label: Project areas
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{title}' } }
+            fields:
+              - { name: badge, label: Label on the picture, type: string, required: true }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: points, label: Points, type: string, list: true }
+              - { name: image, component: picture, required: true }
+              - { name: button, component: button }
+          - { name: callToAction, component: callToAction }
+          - { name: seo, component: seo }
+
+      - name: european-projects
+        label: European Projects
+        icon: Folder01
+        type: file
+        path: content/en/european-projects.json
+        operations: false
+        fields:
+          - name: hero
+            label: Top of the page
+            type: object
+            fields: &heroFields
+              - { name: label, label: Label above the title, type: string, required: true }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: buttons, component: buttons }
+          - name: picture
+            label: Picture next to the title
+            type: object
+            fields: &pictureFields
+              - { name: image, component: picture, required: true }
+              - { name: alt, component: alt, required: true }
+          - name: approach
+            label: Our Approach
+            type: object
+            fields: &cardSectionFields
+              - { name: label, label: Label above the title, type: string }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: cards, component: cards }
+          - name: logos
+            label: Logos
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{alt}' } }
+            fields:
+              - { name: image, component: picture, label: Logo, required: true }
+              - { name: alt, label: Name of the project, type: string, required: true }
+          - { name: callToAction, component: callToAction }
+          - { name: seo, component: seo }
+
+      - name: projects-we-lead
+        label: Projects We Coordinate & Lead
+        icon: Folder01
+        type: file
+        path: content/en/projects-we-lead.json
+        operations: false
+        fields:
+          - name: projects
+            label: Projects
+            type: object
+            fields: &projectSectionFields
+              - { name: label, label: Label above the title, type: string }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: items, component: projects }
+          - { name: hero, label: Top of the page, type: object, fields: *heroFields }
+          - { name: picture, label: Picture next to the title, type: object, fields: *pictureFields }
+          - { name: callToAction, component: callToAction }
+          - { name: seo, component: seo }
+
+      - name: projects-we-contribute-to
+        label: Projects We Contribute To
+        icon: Folder01
+        type: file
+        path: content/en/projects-we-contribute-to.json
+        operations: false
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+          - name: intro
+            label: Introduction
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+          - { name: projects, component: projects }
+          - { name: seo, component: seo }
+
+      - name: past-projects
+        label: Past Projects
+        icon: Folder01
+        type: file
+        path: content/en/past-projects.json
+        operations: false
+        fields:
+          - { name: projects, label: Projects, type: object, fields: *projectSectionFields }
+          - { name: hero, label: Top of the page, type: object, fields: *heroFields }
+          - { name: picture, label: Picture next to the title, type: object, fields: *pictureFields }
+          - { name: legacy, label: Our Legacy, type: object, fields: *cardSectionFields }
+          - { name: callToAction, component: callToAction }
+          - { name: seo, component: seo }
+
+      - name: knowledge
+        label: Knowledge Repository
+        icon: Book01
+        type: file
+        path: content/en/knowledge.json
+        operations: false
+        fields:
+          - name: hero
+            label: Top of the page
+            type: object
+            fields:
+              - { name: label, label: Label above the title, type: string, required: true }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: badge, label: White label under the text, type: string, required: true }
+          - name: intro
+            label: Introduction
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: paragraphs, label: Paragraphs, type: text, list: { min: 1 }, required: true }
+              - name: note
+                label: Box next to it
+                type: object
+                fields:
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: text, label: Text, type: text, required: true }
+          - name: areas
+            label: What the Repository Will Include
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: cards, component: cards }
+          - name: timeline
+            label: Timeline
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - name: steps
+                label: Steps
+                type: object
+                list: { collapsible: { collapsed: true, summary: '{title}' } }
+                fields:
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: text, label: Text, type: text, required: true }
+          - { name: callToAction, component: callToAction }
+          - { name: seo, component: seo }
+
+      - name: join
+        label: Join Us
+        icon: Mail01
+        type: file
+        path: content/en/join.json
+        operations: false
+        fields:
+          - name: hero
+            label: Top of the page
+            type: object
+            fields:
+              - { name: label, label: Label above the title, type: string, required: true }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: image, component: picture, required: true }
+              - { name: buttons, component: buttons }
+          - name: intro
+            label: Why Join Us
+            type: object
+            fields:
+              - { name: label, label: Label above the title, type: string, required: true }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: paragraphs, label: Paragraphs, type: text, list: { min: 1 }, required: true }
+              - { name: whoTitle, label: Title of the list, type: string, required: true }
+              - { name: who, label: Who can join, type: string, list: true }
+          - name: opportunities
+            label: Opportunities to Engage
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: cards, component: cards }
+          - name: topics
+            label: What We Work On
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: cards, component: cards }
+          - name: contact
+            label: Contact details
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: emailLabel, label: The word "Email", type: string, required: true }
+              - name: details
+                label: Other details
+                type: object
+                list: { collapsible: { collapsed: true, summary: '{label}' } }
+                fields:
+                  - { name: label, label: Label, type: string, required: true }
+                  - { name: text, label: Text, type: text, required: true }
+          - name: form
+            label: Form
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: firstName, label: 'Field: first name', type: string, required: true }
+              - { name: lastName, label: 'Field: last name', type: string, required: true }
+              - { name: email, label: 'Field: email', type: string, required: true }
+              - { name: organisation, label: 'Field: organisation', type: string, required: true }
+              - { name: interest, label: 'Field: type of interest', type: string, required: true }
+              - { name: interestPlaceholder, label: First line of that list, type: string, required: true }
+              - { name: interestOptions, label: Choices in that list, type: string, list: true }
+              - { name: message, label: 'Field: message', type: string, required: true }
+              - { name: messagePlaceholder, label: Example text in the message, type: text, required: true }
+              - { name: submit, label: Text on the button, type: string, required: true }
+              - { name: note, label: Small print, type: text, required: true }
+          - { name: seo, component: seo }
+
+      - name: news-page
+        label: News page
+        icon: News01
+        type: file
+        path: content/en/news.json
+        operations: false
+        fields:
+          - { name: aboutBrudhi, label: Closing lines under every article, type: text, required: true }
+          - { name: seo, component: seo }
+
+  - name: extra-pages
+    label: Extra pages
+    icon: File01
+    type: collection
+    path: content/en/pages
+    filename: { template: '{primary}.md', field: create }
+    create: { label: Add a page }
+    view:
+      fields: [title, draft]
+      primary: title
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: >-
+          The title becomes the address: "Our Events" gets the address `/our-events/`. Add it to the
+          menu under "Menu", if you want it there.
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+        description: Switch this on to keep the page off the website.
+      - { name: summary, label: Summary, type: text, description: Shown in italics under the title. }
+      - { name: image, component: picture, label: Picture at the top }
+      - { name: imageAlt, component: alt }
+      - name: body
+        label: Text
+        type: rich-text
+        required: true
+        options: { media: images }
+      - { name: link, component: link, label: Link of the button at the end }
+      - { name: linkLabel, label: Text on that button, type: string }
+
+  - name: every-page
+    label: On every page
+    type: group
+    items:
+      - name: menu
+        label: Menu
+        icon: Menu01
+        type: file
+        path: content/en/menu.json
+        operations: false
+        fields:
+          - name: items
+            label: Menu
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{label}' } }
+            fields:
+              - { name: label, label: Text, type: string, required: true }
+              - { name: url, component: link, required: true }
+              - name: children
+                label: Drop-down menu
+                type: object
+                list: { collapsible: { collapsed: true, summary: '{label}' } }
+                fields:
+                  - { name: label, label: Text, type: string, required: true }
+                  - { name: url, component: link, required: true }
+                  - name: children
+                    label: Second drop-down menu
+                    type: object
+                    list: { collapsible: { collapsed: true, summary: '{label}' } }
+                    fields:
+                      - { name: label, label: Text, type: string, required: true }
+                      - { name: url, component: link, required: true }
+
+      - name: footer
+        label: Footer
+        icon: LayoutBottom
+        type: file
+        path: content/en/footer.json
+        operations: false
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: subtitle, label: Subtitle, type: string, required: true }
+          - { name: lines, label: Lines under it, type: string, list: true }
+          - { name: linksTitle, label: Title above the links, type: string, required: true }
+          - { name: links, component: buttons, label: Links }
+          - { name: linkedin, component: link, label: LinkedIn page, required: true }
+          - { name: copyright, label: Last line, type: string, required: true }
+
+      - name: interface
+        label: Small texts
+        icon: TextFont
+        type: file
+        path: content/en/interface.json
+        operations: false
+        fields:
+          - { name: menuButton, label: Menu button on phones, type: string, required: true }
+          - { name: chooseLanguage, label: Language menu, type: string, required: true }
+          - { name: searchPlaceholder, label: 'Search: text in the box', type: string, required: true }
+          - { name: searchButton, label: 'Search: button (read aloud)', type: string, required: true }
+          - { name: searchTitle, label: 'Search: title of the page', type: string, required: true }
+          - { name: searchHint, label: 'Search: before searching', type: string, required: true }
+          - { name: searchResults, label: 'Search: above the results', type: string, required: true }
+          - { name: searchNoResults, label: 'Search: nothing found', type: string, required: true }
+          - { name: notFoundTitle, label: 'Page not found: title', type: string, required: true }
+          - { name: notFoundText, label: 'Page not found: text', type: string, required: true }
+          - { name: backToHome, label: 'Page not found: button', type: string, required: true }
+          - { name: writtenBy, label: 'News: before the author', type: string, required: true }
+          - { name: moreNews, label: 'News: above older articles', type: string, required: true }
+          - { name: download, label: Download button, type: string, required: true }
+          - { name: skipToContent, label: Skip to the content (read aloud), type: string, required: true }

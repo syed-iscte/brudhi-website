@@ -1,0 +1,41 @@
+{
+  "name": "BRU_Digital Health International",
+  "email": "bru-dhi@iscte-iul.pt",
+  "formEndpoint": "",
+  "logo": "/images/site/brudhi-logo.png",
+  "favicon": "/images/site/favicon.png",
+  "shareImage": "/images/home/hero-lisbon-panorama.jpg",
+  "languages": [
+    { "code": "en", "label": "English" },
+    { "code": "pt", "label": "Portuguese (Portugal)", "googleCode": "pt-PT" },
+    { "code": "es", "label": "Spanish" },
+    { "code": "fr", "label": "French" },
+    { "code": "it", "label": "Italian" },
+    { "code": "de", "label": "German" },
+    { "code": "nl", "label": "Dutch" },
+    { "code": "zh-CN", "label": "Mandarin Chinese" },
+    { "code": "ko", "label": "Korean" }
+  ],
+  "redirects": {
+    "/about-us/": "/about/",
+    "/about-us-2/": "/about/",
+    "/about-us/our-team/": "/about/our-team/",
+    "/about-us/collaborate-with-us/": "/join/",
+    "/about-us-2/our-team/": "/about/our-team/",
+    "/projects-2/": "/projects/",
+    "/projects-2/eu-projects-showcase/": "/projects/european/",
+    "/projects-2/european-projects/": "/projects/european/",
+    "/projects-2/eu-projects-showcase/projects-we-coordinate-lead/": "/projects/european/we-lead/",
+    "/projects-2/european-projects/projects-we-coordinate-lead/": "/projects/european/we-lead/",
+    "/projects-2/eu-projects-showcase/projects-we-contribute-to/": "/projects/european/we-contribute-to/",
+    "/projects-2/european-projects/projects-we-contribute-to/": "/projects/european/we-contribute-to/",
+    "/projects-2/past-projects/": "/projects/past/",
+    "/knowledge_research_center/": "/knowledge/",
+    "/join_us/": "/join/",
+    "/news-2/": "/news/",
+    "/category/news/": "/news/",
+    "/2025/01/21/introducing-the-xia-project-transforming-healthcare-through-digital-interoperability-education/": "/news/introducing-the-xia-project/",
+    "/2025/01/29/xia-project-kick-off-event-lisbon-agenda/": "/news/xia-kick-off-event-lisbon/",
+    "/2025/06/02/🇪🇺-iscte-joins-new-eu-project-candle-to-strengthen-cancer-data-infrastructure-across-europe/": "/news/iscte-joins-candle/"
+  }
+}

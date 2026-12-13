@@ -1,0 +1,625 @@
+/* ============================================================
+   Shared styles: colours, defaults, header, footer, small helpers.
+   Each page also loads its own file from this folder.
+   ============================================================ */
+
+/* Change the brand colours here and the whole site follows. */
+:root {
+  --brand: #8517ac;
+  --brand-footer: #8a16b8;
+  --ink: #111827;
+  --muted: #475569;
+  --space: clamp(30px, 7vw, 70px);
+  --gutter: clamp(30px, 5vw, 50px);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  /* !important: Google Translate tries to push the page down. */
+  top: 0 !important;
+  margin: 0;
+  overflow-x: hidden;
+  background: #fff;
+  color: #111;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.392), 1.375rem);
+  font-weight: 300;
+  letter-spacing: -0.1px;
+  line-height: 1.4;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Century Gothic", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.125;
+}
+/* Long words, common in German and Dutch, break instead of leaving their box. */
+main,
+.site-footer {
+  overflow-wrap: anywhere;
+}
+html:not([lang="en"]) main {
+  hyphens: auto;
+}
+h1 {
+  font-size: clamp(2.15rem, 2.15rem + ((1vw - 0.2rem) * 1.333), 3rem);
+}
+h2 {
+  font-size: clamp(1.75rem, 1.75rem + ((1vw - 0.2rem) * 0.392), 2rem);
+}
+h3 {
+  font-size: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.392), 1.375rem);
+}
+h1,
+h2,
+h3,
+h4,
+p,
+blockquote {
+  text-wrap: pretty;
+}
+a {
+  color: currentColor;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 0.1em;
+}
+img {
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 3px solid #d9a679;
+  outline-offset: 3px;
+}
+[id] {
+  scroll-margin-top: 130px;
+}
+
+/* ---------- Page frame (every page except Home) ---------- */
+.page-main {
+  margin-top: var(--space);
+  padding: var(--space) 0;
+}
+.page-main:not(.page-main--gutter) {
+  padding-top: calc(var(--space) + 1.2rem);
+}
+.page-main--gutter {
+  padding-inline: var(--gutter);
+}
+@media (max-width: 768px) {
+  .page-main {
+    margin-top: 0;
+  }
+  .page-main--gutter {
+    padding-inline: 0;
+  }
+}
+
+/* ---------- Skip link (shown on keyboard focus) ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000000;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 16px;
+}
+.skip-link:focus {
+  left: 12px;
+}
+
+/* ---------- Header ---------- */
+.site-header,
+.site-header * {
+  box-sizing: border-box;
+}
+.site-header {
+  position: relative;
+  z-index: 9999;
+  background: #fff;
+}
+.site-header-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.site-logo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+.site-logo img {
+  width: 220px;
+  height: auto;
+  display: block;
+}
+.site-menu {
+  display: contents;
+}
+.site-nav {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  white-space: nowrap;
+}
+.site-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 15px;
+  transition: 0.25s;
+}
+.site-nav a:hover {
+  color: var(--brand);
+}
+.nav-item {
+  position: relative;
+}
+.nav-item > a:after {
+  content: " ▾";
+  font-size: 10px;
+}
+.nav-dropdown {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  min-width: 230px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: 0.25s;
+  z-index: 99999;
+}
+/* Invisible bridge, so the menu stays open while the mouse travels to it. */
+.site-nav > .nav-item:before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+.nav-item:hover > .nav-dropdown,
+.nav-item:focus-within > .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nav-dropdown a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.nav-dropdown a:hover {
+  background: #f6ebfb;
+}
+.nav-dropdown .nav-item > a:after {
+  content: " ▸";
+  font-size: inherit;
+}
+.nav-dropdown .nav-dropdown {
+  left: 100%;
+  top: -10px;
+  min-width: 320px;
+  transform: none;
+}
+.site-tools {
+  /* The search box gives way first when space is tight. */
+  flex: 0 1 auto;
+  min-width: 385px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.site-search {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.site-search input {
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  flex: 0 1 auto;
+  width: 250px;
+  min-width: 0;
+  height: 46px;
+}
+.site-search button {
+  flex: 0 0 auto;
+  border: none;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 999px;
+  width: 48px;
+  height: 46px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.site-language {
+  flex: 0 0 auto;
+  background: #e8f7ff;
+  color: var(--ink);
+  border: 3px solid #d9a679;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  width: 205px;
+  height: 46px;
+  cursor: pointer;
+}
+.menu-toggle {
+  display: none;
+}
+
+/* The homepage header is slightly different: larger logo, sticky, with a shadow. */
+.page-home {
+  padding-top: 1.2rem;
+}
+.site-header--home {
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06);
+  line-height: 1.65;
+}
+.site-header--home .site-logo img {
+  width: auto;
+  height: 95px;
+}
+.site-header--home .site-nav {
+  gap: 22px;
+}
+.site-header--home .nav-item {
+  display: inline-flex;
+}
+.site-header--home .nav-item > a:after {
+  font-size: 12px;
+}
+.site-header--home .site-tools {
+  gap: 14px;
+  margin-left: auto;
+}
+.site-header--home .site-search input {
+  width: 218px;
+  height: auto;
+  font-size: 15px;
+}
+.site-header--home .site-search button {
+  width: auto;
+  height: auto;
+  padding: 10px 14px;
+}
+.site-header--home .site-language {
+  width: 230px;
+  height: 48px;
+  border: 4px solid #e0af87;
+  border-radius: 16px;
+  padding: 9px 16px;
+  font-size: 15px;
+  font-weight: 700;
+}
+@media (max-width: 1500px) {
+  .site-header--home .site-language {
+    width: 184px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 1350px) {
+  .site-header .site-header-inner {
+    padding: 14px 22px;
+    gap: 16px;
+  }
+  .site-header .site-logo img,
+  .site-header--home .site-logo img {
+    width: 200px;
+    height: auto;
+  }
+  .site-header .site-nav {
+    gap: 16px;
+  }
+  .site-nav a {
+    font-size: 14px;
+  }
+  .site-header .site-search input {
+    width: 160px;
+    min-width: 0;
+  }
+  .site-header .site-language {
+    width: 172px;
+  }
+}
+
+/* The fold-out menu. src/client/menu.ts adds "menu-folded" to the page when the
+   screen is 1180px or narrower, or when the menu does not fit on one line. */
+.menu-folded .page-home {
+  padding-top: 0;
+}
+.menu-folded .site-header .site-header-inner {
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  gap: 0 16px;
+}
+.menu-folded .site-header .site-logo img,
+.menu-folded .site-header--home .site-logo img {
+  width: 180px;
+  height: auto;
+}
+.menu-folded .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.menu-folded .menu-toggle-icon,
+.menu-folded .menu-toggle-icon:before,
+.menu-folded .menu-toggle-icon:after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: 0.2s;
+}
+.menu-folded .menu-toggle-icon {
+  position: relative;
+}
+.menu-folded .menu-toggle-icon:before,
+.menu-folded .menu-toggle-icon:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -6px;
+}
+.menu-folded .menu-toggle-icon:after {
+  top: 6px;
+}
+.menu-folded .menu-toggle[aria-expanded="true"] .menu-toggle-icon {
+  background: transparent;
+}
+.menu-folded .menu-toggle[aria-expanded="true"] .menu-toggle-icon:before {
+  top: 0;
+  transform: rotate(45deg);
+}
+.menu-folded .menu-toggle[aria-expanded="true"] .menu-toggle-icon:after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+.menu-folded .site-menu {
+  display: block;
+  flex: 1 0 100%;
+  padding-top: 14px;
+}
+.menu-folded .site-menu {
+  display: none;
+}
+.menu-folded .site-menu.is-open {
+  display: block;
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+}
+.menu-folded .site-header .site-nav {
+  display: block;
+  white-space: normal;
+}
+.menu-folded .site-nav a,
+.menu-folded .nav-dropdown a {
+  display: block;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.menu-folded .site-nav > a,
+.menu-folded .site-nav > .nav-item {
+  border-top: 1px solid #eee;
+}
+.menu-folded .site-header .nav-item {
+  display: block;
+}
+.menu-folded .site-header .nav-item > a:after {
+  content: none;
+}
+.menu-folded .nav-dropdown,
+.menu-folded .nav-dropdown .nav-dropdown {
+  position: static;
+  min-width: 0;
+  padding: 0 0 6px 16px;
+  box-shadow: none;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.menu-folded .site-nav > .nav-item:before {
+  display: none;
+}
+.menu-folded .nav-dropdown a {
+  padding-block: 8px;
+  font-size: 15px;
+}
+.menu-folded .site-header .site-tools {
+  display: flex;
+  min-width: 0;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 4px 6px;
+  border-top: 1px solid #eee;
+}
+.menu-folded .site-search {
+  flex: 1 1 auto;
+}
+.menu-folded .site-header .site-search input {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 48px;
+  /* 16px stops iPhones zooming in when the field is tapped. */
+  font-size: 16px;
+}
+.menu-folded .site-header .site-search button {
+  width: 54px;
+  height: 48px;
+}
+.menu-folded .site-header .site-language {
+  width: 240px;
+  height: 48px;
+  font-size: 16px;
+}
+@media (max-width: 600px) {
+  .menu-folded .site-header .site-tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .menu-folded .site-header .site-language {
+    width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  .menu-folded .site-header .site-logo img,
+  .menu-folded .site-header--home .site-logo img {
+    width: 150px;
+  }
+}
+/* Without JavaScript there is no button, so everything simply wraps. */
+@media (max-width: 1180px) {
+  html:not(.js) .site-header-inner,
+  html:not(.js) .site-nav,
+  html:not(.js) .site-tools {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 1.2rem;
+  padding: 85px 40px 45px;
+  background: var(--brand-footer);
+  color: #fff;
+}
+.site-footer-inner {
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 70px;
+}
+.site-footer h2,
+.site-footer h3 {
+  font-family: Poppins, Arial, sans-serif;
+}
+.site-footer h2 {
+  margin: 0;
+  font-size: 76px;
+  line-height: 0.9;
+}
+.site-footer h3 {
+  margin: 5px 0 26px;
+  font-size: 34px;
+}
+.site-footer p {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.site-footer a {
+  display: block;
+  margin-bottom: 15px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 19px;
+}
+.site-footer a:hover {
+  opacity: 0.85;
+}
+.site-footer .linkedin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-top: 18px;
+  border-radius: 14px;
+  background: #0a66c2;
+  font-weight: 900;
+}
+.site-copyright {
+  margin-top: 50px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  text-align: center;
+  font-size: 15px;
+}
+.page-home .site-footer {
+  margin-top: 0;
+  line-height: 1.65;
+}
+.page-home .site-footer p {
+  margin: 20px 0;
+}
+@media (max-width: 768px) {
+  .site-footer {
+    padding: 60px 20px 35px;
+    text-align: center;
+  }
+  .site-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .site-footer h2 {
+    font-size: 52px;
+  }
+  .site-footer h3 {
+    font-size: 28px;
+  }
+  .site-footer p,
+  .site-footer a {
+    font-size: 17px;
+  }
+  .site-footer .linkedin-badge {
+    margin: 20px auto 0;
+  }
+}
+
+/* ---------- Google Translate: hide its own toolbar and pop-ups ---------- */
+#google_translate_element,
+.goog-logo-link,
+.goog-te-gadget,
+.goog-te-banner-frame,
+.skiptranslate iframe,
+#goog-gt-tt {
+  display: none !important;
+}

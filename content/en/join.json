@@ -1,0 +1,128 @@
+{
+  "seo": {
+    "title": "Join Us",
+    "description": "BRU_DHI welcomes researchers, students, visiting scholars, health professionals, and institutional partners who want to collaborate on digital health innovation."
+  },
+  "hero": {
+    "label": "Join BRU_DHI",
+    "title": "Work With Us to Shape the Future of Digital Health",
+    "text": "BRU_DHI – Digital Health International welcomes researchers, students, visiting scholars, health professionals, technology experts, policy specialists, and institutional partners who want to collaborate on trustworthy, human-centred digital health innovation.",
+    "image": "/images/site/iscte-campus.jpg",
+    "buttons": [
+      {
+        "label": "Meet Our Team",
+        "url": "/about/our-team/"
+      }
+    ]
+  },
+  "intro": {
+    "label": "Why Join Us",
+    "title": "A Collaborative Home for Digital Health Innovation",
+    "paragraphs": [
+      "At BRU_DHI, we connect academia, healthcare organisations, policy actors, and technology partners to design, test, and evaluate digital health solutions that strengthen health systems.",
+      "We are especially interested in collaborations that advance artificial intelligence in healthcare, health data governance, interoperability, digital transformation, health system evaluation, and inclusive innovation across Portugal, Europe, and international settings."
+    ],
+    "whoTitle": "Who Can Join or Collaborate?",
+    "who": [
+      "Visiting researchers and scholars",
+      "Short-term project collaborators",
+      "Master’s, PhD, and postdoctoral researchers",
+      "Interns and early-career professionals",
+      "Healthcare, public health, and digital health experts",
+      "Universities, hospitals, public agencies, NGOs, and industry partners"
+    ]
+  },
+  "opportunities": {
+    "title": "Opportunities to Engage",
+    "text": "Choose the pathway that best fits your background, interests, and collaboration goals.",
+    "cards": [
+      {
+        "icon": "🔬",
+        "title": "Visiting Researchers",
+        "text": "Join BRU_DHI for short research stays, academic exchange, joint publications, seminars, and collaboration on digital health research projects."
+      },
+      {
+        "icon": "🤝",
+        "title": "Short-Term Collaboration",
+        "text": "Work with us on project-based activities, proposal development, technical advisory work, evaluation studies, or digital health implementation research."
+      },
+      {
+        "icon": "🎓",
+        "title": "Internships",
+        "text": "Students and early-career professionals may contribute to research, communication, data analysis, project support, digital tools, and knowledge translation."
+      },
+      {
+        "icon": "🌍",
+        "title": "International Partnerships",
+        "text": "We welcome institutional partnerships with universities, healthcare organisations, public bodies, civil society, and industry leaders."
+      }
+    ]
+  },
+  "topics": {
+    "title": "What We Work On",
+    "text": "Our collaborations focus on practical, policy-relevant, and research-driven digital health transformation.",
+    "cards": [
+      {
+        "title": "Digital Health Transformation",
+        "text": "Designing and evaluating digital systems that support better health service delivery and stronger health systems."
+      },
+      {
+        "title": "AI in Healthcare",
+        "text": "Exploring trustworthy, explainable, and human-centred uses of artificial intelligence in health and care."
+      },
+      {
+        "title": "Health Data and Interoperability",
+        "text": "Advancing health data strategy, governance, interoperability, standards, and responsible data use."
+      },
+      {
+        "title": "Policy and Governance",
+        "text": "Supporting digital health policy, regulation, institutional strategy, and implementation frameworks."
+      },
+      {
+        "title": "Evaluation and Impact",
+        "text": "Assessing digital health systems, implementation outcomes, adoption, usability, equity, and sustainability."
+      },
+      {
+        "title": "European and Global Collaboration",
+        "text": "Building partnerships across Portugal, Europe, and international digital health networks."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Interested in Joining or Collaborating?",
+    "text": "Tell us who you are, what type of collaboration you are interested in, and how your work connects with digital health innovation.",
+    "emailLabel": "Email",
+    "details": [
+      {
+        "label": "Location",
+        "text": "Building 4 (CVTT), 1st Floor, Room 102\nAvenida das Forças Armadas 40\n1649-026 Lisboa, Portugal"
+      },
+      {
+        "label": "Best for",
+        "text": "Visiting researchers, internships, project collaboration, international partnerships, and institutional engagement."
+      }
+    ]
+  },
+  "form": {
+    "title": "Join Us Form",
+    "text": "Use this form to express your interest. Our team will review your message and respond as soon as possible.",
+    "firstName": "First Name *",
+    "lastName": "Last Name *",
+    "email": "Email *",
+    "organisation": "Organisation / Institution",
+    "interest": "Type of Interest *",
+    "interestPlaceholder": "Select one option",
+    "interestOptions": [
+      "Visiting Researcher",
+      "Short-Term Collaboration",
+      "Internship",
+      "International Partnership",
+      "Project Collaboration",
+      "Other"
+    ],
+    "message": "Message *",
+    "messagePlaceholder": "Briefly describe your background, area of interest, and how you would like to collaborate with BRU_DHI.",
+    "submit": "Submit Interest",
+    "note": "By submitting this form, you are contacting BRU_DHI – Digital Health International regarding collaboration or engagement opportunities."
+  }
+}

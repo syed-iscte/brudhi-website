@@ -1,0 +1,106 @@
+{
+  "seo": {
+    "title": "Projects",
+    "description": "Explore BRUDHI’s European, international, national, completed, and emerging projects in digital health, interoperability, AI, One Health, and health systems transformation."
+  },
+  "title": "Projects",
+  "text": "Explore BRUDHI’s European, international, national, completed, and emerging projects in digital health, interoperability, AI, One Health, and health systems transformation.",
+  "intro": {
+    "title": "Project Portfolio",
+    "text": "Our projects are organised by funding framework, geography, and stage of development. Choose a project area below to explore calls, partnerships, outputs, and opportunities for collaboration."
+  },
+  "areas": [
+    {
+      "badge": "EU-FUNDED",
+      "title": "European Projects",
+      "text": "EU-funded and European collaborative projects in digital health, EHDS, interoperability, AI, and implementation.",
+      "points": [
+        "Horizon Europe and EU programmes",
+        "European Health Data Space",
+        "Digital health interoperability"
+      ],
+      "image": "/images/projects/european.jpg",
+      "button": {
+        "label": "Explore European Projects →",
+        "url": "/projects/european/"
+      }
+    },
+    {
+      "badge": "GLOBAL",
+      "title": "International Projects",
+      "text": "Global collaborations beyond EU funding, connecting digital health, One Health, capacity-building, and health systems strengthening.",
+      "points": [
+        "Global digital health partnerships",
+        "One Health and surveillance",
+        "Capacity-building and implementation"
+      ],
+      "image": "/images/projects/international.jpg"
+    },
+    {
+      "badge": "NATIONAL",
+      "title": "National Projects",
+      "text": "Portugal-based and institutionally led projects supporting digital health, data governance, implementation, and policy translation.",
+      "points": [
+        "Portuguese digital health initiatives",
+        "Implementation and evaluation",
+        "Policy and institutional collaboration"
+      ],
+      "image": "/images/projects/national.jpg"
+    },
+    {
+      "badge": "COMPLETED",
+      "title": "Past Projects",
+      "text": "Completed projects demonstrating BRUDHI’s experience, leadership, outputs, institutional learning, and long-term impact.",
+      "points": [
+        "Completed research projects",
+        "Scientific and policy outputs",
+        "Impact and lessons learned"
+      ],
+      "image": "/images/projects/past.jpg",
+      "button": {
+        "label": "Explore Past Projects →",
+        "url": "/projects/past/"
+      }
+    },
+    {
+      "badge": "IN DEVELOPMENT",
+      "title": "Projects in Development",
+      "text": "Emerging proposals, calls, consortia, and future collaborations in European and global digital health research.",
+      "points": [
+        "New calls and proposal ideas",
+        "Consortium development",
+        "Future collaboration opportunities"
+      ],
+      "image": "/images/projects/in-development.jpg",
+      "button": {
+        "label": "Discuss a Future Project →",
+        "url": "/join/"
+      }
+    },
+    {
+      "badge": "CALLS",
+      "title": "Calls & Opportunities",
+      "text": "Funding calls, partnership opportunities, and strategic areas where BRUDHI is building future research and innovation projects.",
+      "points": [
+        "Horizon Europe opportunities",
+        "Digital health and AI calls",
+        "Partner search and collaboration"
+      ],
+      "image": "/images/projects/calls.jpg",
+      "button": {
+        "label": "Explore Opportunities →",
+        "url": "/join/"
+      }
+    }
+  ],
+  "callToAction": {
+    "title": "Let’s Build Future Projects Together",
+    "text": "We collaborate with institutions, researchers, policymakers, health organisations, patient groups, and innovators to shape future European, national, and international projects.",
+    "buttons": [
+      {
+        "label": "Collaborate with Us",
+        "url": "/join/"
+      }
+    ]
+  }
+}

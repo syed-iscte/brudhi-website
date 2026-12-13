@@ -1,0 +1,91 @@
+{
+  "seo": {
+    "title": "Knowledge Resource Center",
+    "description": "BRU_DHI is developing a dedicated Knowledge Resource Center to organise key materials on digital health, interoperability, European policy, governance, AI, and health data systems."
+  },
+  "hero": {
+    "label": "📚 Knowledge Resource Center",
+    "title": "Structured Digital Health Knowledge Repository",
+    "text": "BRU_DHI is developing a dedicated Knowledge Resource Center to organise key materials on digital health, interoperability, European policy, governance, AI, and health data systems.",
+    "badge": "Coming in 2026"
+  },
+  "intro": {
+    "title": "Something Insightful Is Coming Soon",
+    "paragraphs": [
+      "The Knowledge Resource Center will become a structured repository for researchers, students, policymakers, health professionals, and project partners working in digital health.",
+      "This page will later provide a direct link to access the full repository, including curated resources, downloadable reports, project materials, standards guidance, and policy references."
+    ],
+    "note": {
+      "title": "Purpose",
+      "text": "To create an accessible and structured knowledge hub that supports learning, collaboration, project development, policy engagement, and practical implementation in digital health and interoperability."
+    }
+  },
+  "areas": {
+    "title": "What the Repository Will Include",
+    "text": "The repository will be organised around key knowledge areas relevant to European and international digital health transformation.",
+    "cards": [
+      {
+        "icon": "🔗",
+        "title": "Interoperability & Standards",
+        "text": "Resources on HL7, FHIR, SNOMED, structured health data, data exchange, and implementation of interoperable digital health systems."
+      },
+      {
+        "icon": "🇪🇺",
+        "title": "EHDS & Policy",
+        "text": "Materials explaining the European Health Data Space and the wider European digital health policy context."
+      },
+      {
+        "icon": "⚖️",
+        "title": "Digital Health Governance",
+        "text": "Governance models, ethical frameworks, trust, accountability, and responsible digital health transformation."
+      },
+      {
+        "icon": "🤖",
+        "title": "AI in Health Systems",
+        "text": "Knowledge on AI-ready health systems, machine-readable information, structured data, and trustworthy AI in healthcare."
+      },
+      {
+        "icon": "🗂️",
+        "title": "EU Projects Archive",
+        "text": "Historical project information, project links, outputs, lessons learned, and connections to BRU_DHI’s European work."
+      },
+      {
+        "icon": "📄",
+        "title": "Reports & Resources",
+        "text": "Downloadable materials, reports, briefs, templates, learning resources, and practical implementation documents."
+      }
+    ]
+  },
+  "timeline": {
+    "title": "Launching in 2026",
+    "text": "We are currently building the digital repository infrastructure and curating the first set of knowledge resources.",
+    "steps": [
+      {
+        "title": "2025–2026: Repository Design",
+        "text": "Developing the structure, categories, navigation, and resource architecture."
+      },
+      {
+        "title": "2026: Resource Curation",
+        "text": "Adding selected materials on standards, policy, governance, AI, and EU projects."
+      },
+      {
+        "title": "2026: Public Access Link",
+        "text": "This page will include a direct link to access the Knowledge Resource Center."
+      }
+    ]
+  },
+  "callToAction": {
+    "title": "Interested in Contributing Resources?",
+    "text": "BRU_DHI welcomes collaboration with partners who wish to contribute reports, policy materials, project outputs, training resources, or digital health implementation knowledge.",
+    "buttons": [
+      {
+        "label": "Collaborate With Us",
+        "url": "/join/"
+      },
+      {
+        "label": "Explore Our Projects",
+        "url": "/projects/"
+      }
+    ]
+  }
+}

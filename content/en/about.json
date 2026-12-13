@@ -1,0 +1,104 @@
+{
+  "seo": {
+    "title": "About Us",
+    "description": "BRUDHI is a research group at ISCTE – University Institute of Lisbon dedicated to digital health, interoperability, health data governance, artificial intelligence, and human-centred innovation."
+  },
+  "hero": {
+    "label": "ABOUT BRUDHI",
+    "title": "Connecting People, Data and Innovation Through Digital Health",
+    "text": "BRUDHI is a Digital Health International initiative at ISCTE dedicated to advancing interoperability, artificial intelligence, health data governance, One Health, and international collaboration.",
+    "image": "/images/home/office.jpg",
+    "buttons": [
+      { "label": "Explore Projects", "url": "/projects/" },
+      { "label": "Join Our Network", "url": "/join/" }
+    ]
+  },
+  "focusAreas": [
+    { "icon": "🌍", "label": "Global Collaboration" },
+    { "icon": "🤖", "label": "AI & Digital Health" },
+    { "icon": "🔗", "label": "Interoperability" },
+    { "icon": "🛡️", "label": "Health Data Governance" }
+  ],
+  "whoWeAre": {
+    "title": "Who We Are",
+    "paragraphs": [
+      "BRUDHI is a research group at ISCTE – University Institute of Lisbon dedicated to digital health, interoperability, health data governance, artificial intelligence, and human-centred innovation.",
+      "We connect social science, clinical knowledge, engineering, policy, and implementation science to support responsible digital transformation in health systems."
+    ],
+    "image": "/images/home/office.jpg",
+    "alt": "BRUDHI office"
+  },
+  "missionAndVision": [
+    {
+      "icon": "🎯",
+      "title": "Mission",
+      "text": "To support the responsible development and adoption of digital health technologies that serve people first, strengthen interoperable health systems, and translate research into practical solutions for care, research, and policy."
+    },
+    {
+      "icon": "🌍",
+      "title": "Vision",
+      "text": "To become a recognised European and international hub for human-centred digital health research, innovation, interoperability, and policy translation."
+    }
+  ],
+  "objectives": {
+    "title": "Strategic Objectives",
+    "items": [
+      {
+        "icon": "🔗",
+        "title": "Advance Interoperability",
+        "text": "Support standards-based, secure, and connected health information systems aligned with the European Health Data Space."
+      },
+      {
+        "icon": "🤖",
+        "title": "Promote Trustworthy AI",
+        "text": "Guide responsible AI through governance, transparency, accountability, safety, ethics, and human oversight."
+      },
+      {
+        "icon": "🛡️",
+        "title": "Support Data Governance",
+        "text": "Contribute to research and policy on privacy, cybersecurity, health data access, and ethical digital transformation."
+      },
+      {
+        "icon": "📊",
+        "title": "Evaluate Real-World Impact",
+        "text": "Generate evidence on usability, adoption, equity, implementation, sustainability, and impact."
+      },
+      {
+        "icon": "🤝",
+        "title": "Build Global Collaboration",
+        "text": "Develop partnerships across Portugal, Europe, Africa, Brazil, and beyond."
+      },
+      {
+        "icon": "📚",
+        "title": "Translate Knowledge",
+        "text": "Connect research, policy, and practice through publications, training, advisory work, and international projects."
+      }
+    ]
+  },
+  "positioning": {
+    "title": "International Positioning",
+    "text": "BRUDHI is positioned at the intersection of European digital health priorities and global health system transformation. Our work contributes to interoperability, health data governance, artificial intelligence in health, real-world data, One Health, digital public health, and implementation science.",
+    "tags": [
+      "European Health Data Space",
+      "Trustworthy AI",
+      "Interoperability",
+      "One Health",
+      "Digital Public Health",
+      "Global Partnerships"
+    ]
+  },
+  "partnerships": [
+    {
+      "title": "Institutional Partnerships",
+      "text": "BRUDHI works through institutional and project-based partnerships with academic, healthcare, public-sector, technology, and civil society organisations."
+    },
+    {
+      "title": "European and Global Collaboration",
+      "text": "Our collaborations support research, innovation, implementation, teaching, and training across Portugal, Europe, Africa, Brazil, and other global settings."
+    }
+  ],
+  "commitment": {
+    "title": "Our Commitment",
+    "text": "BRUDHI is committed to digital health that is ethical, inclusive, interoperable, evidence-based, and centred on people. We believe technology should strengthen trust, improve care, reduce fragmentation, and support healthier societies."
+  }
+}

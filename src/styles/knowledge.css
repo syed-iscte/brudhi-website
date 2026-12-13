@@ -1,0 +1,331 @@
+.brudhi-knowledge-page {
+  font-family: Inter, Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.7;
+  overflow: hidden;
+}
+.brudhi-knowledge-page * {
+  box-sizing: border-box;
+}
+.brudhi-knowledge-page a {
+  text-decoration: none !important;
+}
+.kr-wrap {
+  width: min(1280px, 92vw);
+  margin: 0 auto;
+}
+.kr-hero {
+  padding: 120px 24px 100px;
+  background: linear-gradient(
+    135deg,
+    var(--brand) 0%,
+    #5f0f86 58%,
+    #2f0b46 100%
+  );
+  color: #fff;
+  text-align: center;
+}
+.kr-kicker {
+  display: inline-flex;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 24px;
+}
+.kr-hero h1 {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 68px;
+  line-height: 1.05;
+  max-width: 1050px;
+  margin: 0 auto 24px;
+}
+.kr-hero p {
+  font-size: 21px;
+  max-width: 900px;
+  margin: 0 auto 34px;
+  color: #f5e8ff;
+}
+.kr-coming {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 28px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand);
+  font-weight: 900;
+  font-size: 17px;
+}
+.kr-intro {
+  padding: 95px 24px;
+  background: #fff;
+}
+.kr-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.kr-intro h2,
+.kr-section-head h2 {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 52px;
+  line-height: 1.1;
+  margin: 0 0 22px;
+  color: var(--brand);
+}
+.kr-intro p,
+.kr-section-head p {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.kr-note {
+  background: linear-gradient(180deg, #f7f0fb 0%, #fff 100%);
+  border: 1px solid #eadcf1;
+  border-radius: 30px;
+  padding: 38px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.07);
+}
+.kr-note h3 {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 30px;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+.kr-note p {
+  font-size: 17px;
+  margin: 0;
+}
+.kr-areas {
+  padding: 95px 24px;
+  background: #fafafa;
+}
+.kr-section-head {
+  max-width: 900px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+.kr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+.kr-card {
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 28px;
+  padding: 34px 28px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.06);
+  transition: 0.25s ease;
+}
+.kr-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+}
+.kr-icon {
+  font-size: 38px;
+  margin-bottom: 16px;
+}
+.kr-card h3 {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+.kr-card p {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0;
+}
+.kr-timeline {
+  padding: 95px 24px;
+  background: #fff;
+}
+.timeline-box {
+  background: linear-gradient(135deg, var(--brand) 0%, #5f0f86 100%);
+  border-radius: 34px;
+  padding: 55px;
+  color: #fff;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 50px;
+  align-items: center;
+}
+.timeline-box h2 {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 46px;
+  line-height: 1.1;
+  margin: 0 0 18px;
+}
+.timeline-box p {
+  font-size: 18px;
+  color: #f5e8ff;
+  margin: 0;
+}
+.timeline-list {
+  display: grid;
+  gap: 16px;
+}
+.timeline-item {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+.timeline-item strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+.timeline-item span {
+  color: #f3e8ff;
+  font-size: 15px;
+}
+.kr-cta {
+  padding: 95px 24px;
+  background: #fafafa;
+  text-align: center;
+}
+.kr-cta h2 {
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 48px;
+  line-height: 1.1;
+  margin: 0 0 18px;
+  color: var(--brand);
+}
+.kr-cta p {
+  max-width: 800px;
+  margin: 0 auto 32px;
+  font-size: 18px;
+  color: var(--muted);
+}
+.kr-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.kr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 26px;
+  border-radius: 999px;
+  background: var(--brand) !important;
+  color: #fff !important;
+  font-weight: 900;
+  transition: 0.2s ease;
+}
+.kr-btn:hover {
+  transform: translateY(-2px);
+}
+.kr-btn.secondary {
+  background: #fff !important;
+  color: var(--brand) !important;
+  border: 2px solid var(--brand);
+}
+@media (max-width: 1100px) {
+  .kr-hero h1 {
+    font-size: 52px;
+  }
+  .kr-intro-grid,
+  .timeline-box {
+    grid-template-columns: 1fr;
+  }
+  .kr-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .kr-wrap {
+    width: 94%;
+  }
+  .kr-hero {
+    padding: 70px 18px 60px;
+  }
+  .kr-kicker {
+    font-size: 12px;
+    padding: 8px 14px;
+  }
+  .kr-hero h1 {
+    font-size: 34px;
+    line-height: 1.15;
+  }
+  .kr-hero p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .kr-intro,
+  .kr-areas,
+  .kr-timeline,
+  .kr-cta {
+    padding: 60px 18px;
+  }
+  .kr-intro-grid,
+  .timeline-box {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .kr-intro h2,
+  .kr-section-head h2,
+  .timeline-box h2,
+  .kr-cta h2 {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+  .kr-intro p,
+  .kr-section-head p,
+  .timeline-box p,
+  .kr-cta p {
+    font-size: 16px;
+  }
+  .kr-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .kr-card {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+  .kr-note {
+    padding: 24px;
+    border-radius: 20px;
+  }
+  .timeline-box {
+    padding: 24px;
+    border-radius: 20px;
+  }
+  .timeline-item {
+    padding: 14px;
+  }
+  .kr-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .kr-btn {
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+  }
+}
+@media (max-width: 480px) {
+  .kr-hero h1 {
+    font-size: 28px;
+  }
+  .kr-hero p {
+    font-size: 15px;
+  }
+  .kr-intro h2,
+  .kr-section-head h2,
+  .timeline-box h2,
+  .kr-cta h2 {
+    font-size: 26px;
+  }
+}

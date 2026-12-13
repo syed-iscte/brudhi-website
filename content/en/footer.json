@@ -1,0 +1,16 @@
+{
+  "title": "bru_",
+  "subtitle": "Digital Health International",
+  "lines": ["ISCTE – Knowledge and Innovation", "Lisbon, Portugal"],
+  "linksTitle": "Explore BRUDHI",
+  "links": [
+    { "label": "Home", "url": "/" },
+    { "label": "About", "url": "/about/" },
+    { "label": "Projects", "url": "/projects/" },
+    { "label": "Knowledge Repository", "url": "/knowledge/" },
+    { "label": "News", "url": "/news/" },
+    { "label": "Join Us", "url": "/join/" }
+  ],
+  "linkedin": "https://www.linkedin.com/company/bru-dhi",
+  "copyright": "© 2026 BRUDHI — Digital Health International · ISCTE – University Institute of Lisbon · Lisbon, Portugal"
+}
