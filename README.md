@@ -42,6 +42,8 @@ Good to know:
 
 - **Saving is publishing.** Is an article not finished yet? Switch on **Draft**, and it stays off the website. The text can still be found in the public repository, so never save anything confidential.
 - **People, projects, and cards** are lists. Click one to open it, drag it to change the order, or add a new one.
+- **Links to a page:** click the box and type `/` to see every page, or type a part of its name. For another website, an email address, or a PDF, use the box below it. A news article goes in that box too, for example `/news/workshop-in-porto/`.
+- **A new page in the menu:** add the page under **Extra pages** and give it an address such as `/our-events/`. Save it. Then open **On every page > Menu**, add an item, and choose the page. A page that is still a draft cannot be in the menu.
 - **Pictures** can be at most 1 MB. [Squoosh](https://squoosh.app) shrinks them for free.
 - **PDFs in an article:** upload the file under **Documents**. Then add a link to `/documents/name-of-the-file.pdf` on a line of its own, and the article shows the PDF with a Download button.
 - `**two stars**` make words bold in the short text boxes. In an article, use the buttons above the text.
@@ -197,12 +199,13 @@ If the menu gets too long for a screen, it folds into a Menu button by itself.
 
 ### Add a new page
 
-1. Create a file in `content/en/pages/`, for example `events.md`. The address becomes `/events/`.
-2. Write it like a news article. Here only the `title` is required:
+1. Create a file in `content/en/pages/`, for example `events.md`.
+2. Write it like a news article, but with an `address` instead of a date:
 
 ```markdown
 ---
 title: Events
+address: /events/
 summary: Where to meet us.
 ---
 
@@ -400,6 +403,7 @@ scripts/            local preview and new-language
 
 - **Colours:** `--brand` and the other colours are at the top of `src/styles/base.css`.
 - **A new field:** add it to `src/schema.ts` and to `.pages.yml` (so that it appears in the visual editor), and use it in the template.
+- **A new fixed page:** add it to `src/pages.ts`, and add a small file with its title and address to `content/en/pages/website/`. The visual editor suggests pages from that folder and from the extra pages.
 - **Links:** always use `ctx.link`, `ctx.href`, `ctx.file`, or `ctx.image` in templates. They check the address, and they make the website work in a sub-folder as well as on its own domain.
 - **`SITE_URL`:** set by the workflow. It is used for the sitemap, for search engines, and for `404.html`.
 - **Privacy:** there are no cookies and no requests to other companies, until a visitor chooses a language that uses Google Translate.

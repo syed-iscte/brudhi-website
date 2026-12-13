@@ -43,7 +43,7 @@ export class Report {
   }
 }
 
-/** Removes empty texts, lists, and groups. Pages CMS writes these for fields that were cleared. */
+/** Tidies what Pages CMS writes: it stores empty texts, lists, and groups for cleared fields. */
 function withoutEmpty(value: unknown): unknown {
   if (value === null || value === "") return undefined;
   if (Array.isArray(value)) {
@@ -54,7 +54,14 @@ function withoutEmpty(value: unknown): unknown {
   const entries = Object.entries(value)
     .map(([key, item]) => [key, withoutEmpty(item)] as const)
     .filter(([, item]) => item !== undefined);
-  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+  if (entries.length === 0) return undefined;
+  const result: Record<string, unknown> = Object.fromEntries(entries);
+  // The visual editor has two boxes for a link: a page of this website, or another link.
+  if ("website" in result) {
+    result["url"] = result["website"];
+    delete result["website"];
+  }
+  return result;
 }
 
 const relative = (file: string): string => path.relative(ROOT, file).replaceAll("\\", "/");
@@ -158,7 +165,7 @@ function readArticles(folder: string, needsDate: boolean, report: Report): Artic
     }
     const info = readDetails(match[1]!, file, report);
     if (info["draft"] === "true") continue;
-    const slug = name
+    const fileSlug = name
       .replace(/\.md$/, "")
       .replace(/^\d{4}-\d{2}-\d{2}-/, "")
       .normalize("NFKD")
@@ -166,7 +173,7 @@ function readArticles(folder: string, needsDate: boolean, report: Report): Artic
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
-    if (!slug) {
+    if (!fileSlug) {
       report.error(
         file,
         "The file name needs letters from a to z or numbers, for example 2026-07-09-seoul-meeting.md",
@@ -181,8 +188,14 @@ function readArticles(folder: string, needsDate: boolean, report: Report): Artic
       report.error(file, `date: ${details.date} is not a real date.`);
       continue;
     }
+    const slug = (!needsDate && details.address?.slice(1, -1)) || fileSlug;
     if (articles.some((other) => other.slug === slug)) {
-      report.error(file, "Another file has the same name apart from the date. Rename one of them.");
+      report.error(
+        file,
+        needsDate
+          ? "Another file has the same name apart from the date. Rename one of them."
+          : `Another page already uses the address /${slug}/. Choose a different one.`,
+      );
       continue;
     }
     articles.push({ ...details, slug, body: match[2]!, file });

@@ -255,6 +255,13 @@ export const articleSchema = z.strictObject({
   /** "true" keeps an article off the website. */
   draft: z.enum(["true", "false"]).optional(),
   title: text,
+  /** Extra pages only. Without it, the address comes from the file name. */
+  address: text
+    .regex(
+      /^\/([a-z0-9]+(-[a-z0-9]+)*\/)+$/,
+      "must be small letters, numbers, and hyphens between two slashes, for example /our-events/",
+    )
+    .optional(),
   date: text.regex(/^\d{4}-\d{2}-\d{2}$/, "must look like 2026-07-09").optional(),
   location: text.optional(),
   author: text.optional(),

@@ -47,12 +47,33 @@ components:
       message: Start with "/" for a page on this website, or with "https://" for another website.
     description: 'For a page on this website: `/about/our-team/`. For another website: `https://...`'
 
+  # The list comes from the "addresses" collection. A page on it needs a title and an address.
+  page:
+    type: reference
+    label: Page on this website
+    description: 'Type `/` to see all pages, or a part of the name.'
+    options:
+      collection: addresses
+      value: '{address}'
+      label: '{address} ({title})'
+      search: address,title
+      placeholder: Type / to see all pages
+
+  website:
+    type: string
+    label: Or another link
+    pattern:
+      regex: '^(/|#|https?://|mailto:|tel:)'
+      message: 'Start with "https://" for another website, or with "mailto:" for an email address.'
+    description: 'For example `https://...`, `mailto:...`, or `/documents/flyer.pdf`. If you fill this in, the page above is ignored.'
+
   button:
     type: object
     label: Button
     fields:
       - { name: label, label: Text on the button, type: string, required: true }
-      - { name: url, component: link, required: true }
+      - { name: url, component: page }
+      - { name: website, component: website }
 
   buttons:
     type: object
@@ -60,7 +81,8 @@ components:
     list: { collapsible: { collapsed: true, summary: '{label}' } }
     fields:
       - { name: label, label: Text on the button, type: string, required: true }
-      - { name: url, component: link, required: true }
+      - { name: url, component: page }
+      - { name: website, component: website }
 
   picture:
     type: image
@@ -94,7 +116,12 @@ components:
       - { name: role, label: Our role, type: string }
       - { name: highlights, label: Highlights, type: string, list: true }
       - { name: logo, component: picture, label: Logo, required: true }
-      - { name: link, component: button, label: Link to the project }
+      - name: link
+        label: Link to the project
+        type: object
+        fields:
+          - { name: label, label: Text on the button, type: string, required: true }
+          - { name: url, component: link, required: true }
 
   callToAction:
     type: object
@@ -189,7 +216,8 @@ content:
                   - { name: title, label: Title, type: string, required: true }
                   - { name: text, label: Text, type: text, required: true }
                   - { name: action, label: Text of the link, type: string, required: true }
-                  - { name: url, component: link, required: true }
+                  - { name: url, component: page }
+                  - { name: website, component: website }
                   - { name: image, component: picture, required: true }
           - name: globalHealthRecord
             label: Global Health Record
@@ -214,7 +242,8 @@ content:
                   - { name: label, label: Label above the title, type: string, required: true }
                   - { name: title, label: Title, type: string, required: true }
                   - { name: text, label: Text, type: text, required: true }
-                  - { name: url, component: link }
+                  - { name: url, component: page }
+                  - { name: website, component: website }
           - { name: seo, component: seo }
 
       - name: about
@@ -590,19 +619,27 @@ content:
     icon: File01
     type: collection
     path: content/en/pages
+    subfolders: false
     filename: '{primary}.md'
     create: { label: Add a page }
     view:
-      fields: [title, draft]
+      fields: [title, address, draft]
       primary: title
     fields:
       - name: title
         label: Title
         type: string
         required: true
+      - name: address
+        label: Address
+        type: string
+        required: true
+        pattern:
+          regex: '^/([a-z0-9]+(-[a-z0-9]+)*/)+$'
+          message: 'Use small letters, numbers, and hyphens between two slashes, like this: /our-events/'
         description: >-
-          The title becomes the address: "Our Events" gets the address `/our-events/`. Add it to the
-          menu under "Menu", if you want it there.
+          For example `/our-events/`. After saving, you can choose this page in the menu and in every
+          button: see "Menu" under "On every page".
       - name: draft
         label: Draft
         type: boolean
@@ -636,21 +673,24 @@ content:
             list: { collapsible: { collapsed: true, summary: '{label}' } }
             fields:
               - { name: label, label: Text, type: string, required: true }
-              - { name: url, component: link, required: true }
+              - { name: url, component: page }
+              - { name: website, component: website }
               - name: children
                 label: Drop-down menu
                 type: object
                 list: { collapsible: { collapsed: true, summary: '{label}' } }
                 fields:
                   - { name: label, label: Text, type: string, required: true }
-                  - { name: url, component: link, required: true }
+                  - { name: url, component: page }
+                  - { name: website, component: website }
                   - name: children
                     label: Second drop-down menu
                     type: object
                     list: { collapsible: { collapsed: true, summary: '{label}' } }
                     fields:
                       - { name: label, label: Text, type: string, required: true }
-                      - { name: url, component: link, required: true }
+                      - { name: url, component: page }
+                      - { name: website, component: website }
 
       - name: footer
         label: Footer
@@ -689,3 +729,21 @@ content:
           - { name: moreNews, label: 'News: above older articles', type: string, required: true }
           - { name: download, label: Download button, type: string, required: true }
           - { name: skipToContent, label: Skip to the content (read aloud), type: string, required: true }
+
+      # Feeds the list of pages in the link fields: the extra pages, and the fixed pages of the
+      # website in content/en/pages/website/.
+      - name: addresses
+        label: All addresses
+        icon: Link01
+        description: Every page and its address. This list is only for reading.
+        type: collection
+        path: content/en/pages
+        filename: '{primary}.md'
+        operations: false
+        view:
+          fields: [title, address]
+          primary: title
+          search: [title, address]
+        fields:
+          - { name: title, label: Title, type: string, readonly: true }
+          - { name: address, label: Address, type: string, readonly: true }
