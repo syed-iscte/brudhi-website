@@ -55,11 +55,6 @@
       "label": "Join Us",
       "url": "/join/",
       "children": []
-    },
-    {
-      "label": "Test Page 1",
-      "url": "/test-page/",
-      "children": []
     }
   ]
 }
