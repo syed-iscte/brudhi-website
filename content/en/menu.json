@@ -1,10 +1,20 @@
 {
   "items": [
-    { "label": "Home", "url": "/" },
+    {
+      "label": "Home",
+      "url": "/",
+      "children": []
+    },
     {
       "label": "About",
       "url": "/about/",
-      "children": [{ "label": "Our Team", "url": "/about/our-team/" }]
+      "children": [
+        {
+          "label": "Our Team",
+          "url": "/about/our-team/",
+          "children": []
+        }
+      ]
     },
     {
       "label": "Projects",
@@ -14,15 +24,42 @@
           "label": "European Projects",
           "url": "/projects/european/",
           "children": [
-            { "label": "Projects We Coordinate & Lead", "url": "/projects/european/we-lead/" },
-            { "label": "Projects We Contribute To", "url": "/projects/european/we-contribute-to/" }
+            {
+              "label": "Projects We Coordinate & Lead",
+              "url": "/projects/european/we-lead/"
+            },
+            {
+              "label": "Projects We Contribute To",
+              "url": "/projects/european/we-contribute-to/"
+            }
           ]
         },
-        { "label": "Past Projects", "url": "/projects/past/" }
+        {
+          "label": "Past Projects",
+          "url": "/projects/past/",
+          "children": []
+        }
       ]
     },
-    { "label": "Knowledge Repository", "url": "/knowledge/" },
-    { "label": "News", "url": "/news/" },
-    { "label": "Join Us", "url": "/join/" }
+    {
+      "label": "Knowledge Repository",
+      "url": "/knowledge/",
+      "children": []
+    },
+    {
+      "label": "News",
+      "url": "/news/",
+      "children": []
+    },
+    {
+      "label": "Join Us",
+      "url": "/join/",
+      "children": []
+    },
+    {
+      "label": "Test Page",
+      "url": "/test-page/",
+      "children": []
+    }
   ]
 }
