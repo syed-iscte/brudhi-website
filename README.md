@@ -11,7 +11,7 @@ You change a text in the visual editor or on GitHub, and the website updates its
 
 **Contents**
 
-1. [The easy way: the visual editor](#1-the-easy-way-the-visual-editor)
+1. [The easy way: the visual editor](#1-the-easy-way-the-visual-editor) **(start here)**
 2. [Change a text on GitHub](#2-change-a-text-on-github)
 3. [Which file do I need?](#3-which-file-do-i-need)
 4. [Recipes](#4-recipes): [team member](#add-or-remove-a-team-member), [project](#add-a-project), [news](#write-a-news-article), [picture](#add-or-replace-a-picture), [PDF](#add-a-pdf), [menu](#change-the-menu), [new page](#add-a-new-page)
@@ -27,31 +27,291 @@ You change a text in the visual editor or on GitHub, and the website updates its
 
 ## 1. The easy way: the visual editor
 
-Most updates need no knowledge of GitHub or JSON. [Pages CMS](https://app.pagescms.org) shows every page as a form: you change the text, click **Save**, and the website updates itself about two minutes later.
+This is the manual for everybody who updates the website. You need a web browser and an invitation. You do not need a GitHub account, and you never see any code.
 
-1. Open the link in your invitation email, and sign in with the **same email address**. You do not need a GitHub account.
-2. Choose what you want to change on the left:
-   - **News articles:** write, change, or delete an article
-   - **Website pages:** Home, About, Our Team, the project pages, Knowledge Repository, Join Us
-   - **Extra pages:** add a page of your own
-   - **On every page:** the menu, the footer, and small texts such as "Search"
-   - **Pictures** and **Documents:** everything that was uploaded
-3. Change the form and click **Save**.
+The editor is called [Pages CMS](https://app.pagescms.org). It shows every page of the website as a form. You change the form, click **Save**, and the website updates itself about two minutes later.
+
+| I want to... | Go to |
+| --- | --- |
+| Sign in for the first time | [Sign in](#sign-in) |
+| Correct or change a text | [Change a text](#change-a-text) |
+| Add, remove, or reorder people, projects, or cards | [Work with lists](#work-with-lists) |
+| Add a colleague to Our Team | [Add a team member](#add-a-team-member) |
+| Add a project | [Add a project with the editor](#add-a-project-with-the-editor) |
+| Publish a news article | [Write an article](#write-an-article) |
+| Show or replace a picture or a PDF | [Pictures and PDFs](#pictures-and-pdfs) |
+| Make a new page | [Make a new page](#make-a-new-page) |
+| Change the menu | [Change the menu with the editor](#change-the-menu-with-the-editor) |
+| Take something off the website | [Delete or hide something](#delete-or-hide-something) |
+| Undo a mistake | [Undo a change](#undo-a-change) |
+| Find out why something does not work | [Questions and problems](#questions-and-problems) |
+
+**Don't be afraid to try.** Nothing changes on the website until you click **Save**, every older version is kept, and a change with a mistake in it is not published.
+
+### Sign in
+
+1. You receive an email with the subject **Join "syed-iscte/brudhi-website"**. Click the button in it. No email? Look in your spam folder first.
+2. On the sign-in page, type your email address (1) and click **Continue with email** (2). Use the **same address that received the invitation**.
+3. You receive a second email with a code of six digits. Type it in and click **Verify code**. The code works for five minutes.
+
+<img src="docs/manual/sign-in.png" width="380" alt="The sign-in page: 1 is the email box, 2 is the Continue with email button">
+
+Next time, go straight to [app.pagescms.org](https://app.pagescms.org) and add it to your bookmarks. If you see a list of projects, open **brudhi-website**.
+
+To sign out, click the circle with your initials at the bottom left, then **Sign out**. Please do this on a shared computer.
+
+### Find your way around
+
+Everything is in the list on the left. On a phone, tap the button at the top left to open it. A computer is easier, though.
+
+<img src="docs/manual/overview.png" width="900" alt="The editor, with numbers next to the five parts of the list on the left">
+
+| | Part | What you change there |
+| --- | --- | --- |
+| 1 | **News articles** | The articles on the News page |
+| 2 | **Website pages** | Home, About, Our Team, the project pages, Knowledge Repository, Join Us, and the News page |
+| 3 | **Extra pages** | Pages that you and your colleagues add |
+| 4 | **On every page** | The menu, the purple footer, and small texts such as "Search" |
+| 5 | **Pictures** and **Documents** | All pictures and PDFs on the website |
+
+A small arrow means that there is more inside: click **Website pages** to see all pages. **All addresses** (under **On every page**) is only a list to look at. There is nothing to change there.
+
+### Change a text
+
+Let's say you want to change the introduction on the About page.
+
+1. Open the page on the real website in another tab, so you can see where the text is.
+2. In the editor, click **Website pages > About**.
+3. Find the text. The form has the same parts as the page. The title of a part, such as **Who We Are**, tells you where you are. Most forms follow the order of the page, but the part that changes most often comes first.
+4. Click in the box and change the text.
+5. Click **Save** at the top right. The message **File saved** appears.
+6. Wait about two minutes and reload the website.
 
 Good to know:
 
-- **Saving is publishing.** Is an article not finished yet? Switch on **Draft**, and it stays off the website. The text can still be found in the public repository, so never save anything confidential.
-- **People, projects, and cards** are lists. Click one to open it, drag it to change the order, or add a new one.
-- **Links to a page:** click the box and type `/` to see every page, or type a part of its name. For another website, an email address, or a PDF, use the box below it. A news article goes in that box too, for example `/news/workshop-in-porto/`.
-- **A new page in the menu:** add the page under **Extra pages** and give it an address such as `/our-events/`. Save it. Then open **On every page > Menu**, add an item, and choose the page. A page that is still a draft cannot be in the menu.
-- **Pictures** can be at most 1 MB. [Squoosh](https://squoosh.app) shrinks them for free.
-- **PDFs in an article:** upload the file under **Documents**. Then add a link to `/documents/name-of-the-file.pdf` on a line of its own, and the article shows the PDF with a Download button.
-- `**two stars**` make words bold in the short text boxes. In an article, use the buttons above the text.
-- **Not updated after five minutes?** Something in your change needs fixing, for example a link to a page that does not exist. The old version stays online, and the people who look after the repository receive a message.
+- Boxes marked **Required** cannot be empty.
+- In the small text boxes, put two stars on each side of a word to make it bold: `**like this**`.
+- An emoji in a title is ordinary text. Press `Windows + .` on Windows, or `Ctrl + Cmd + Space` on a Mac, to choose another one.
+- **Google and social media** at the end of a form is the title and description that Google shows. Visitors don't see it on the page itself.
 
-The settings in `content/site.json` (such as the email address and the Join form) and the translations are not in the editor. They can only be changed on GitHub.
+#### Two things are called "Draft"
 
-**Who can use it?** Only people with write access to the repository, and people they invited by email. See [Connect the visual editor](#connect-the-visual-editor).
+| | What it means |
+| --- | --- |
+| The grey **Draft** button next to **Save** | You have changes that are **not saved yet**. They are only in this browser, on this computer. Click **Save** to publish them, or **Draft > Discard** to throw them away |
+| The **Draft** switch in an article or extra page | The article is saved, but it stays **off the website** until you switch it off |
+
+<img src="docs/manual/save.png" width="700" alt="The Draft button next to Save, opened, with Discard and Download">
+
+Did you close the browser by accident? Open the same form on the same computer, and your changes are still there. They are also listed under **Drafts** on the **Overview** page.
+
+### Work with lists
+
+People, projects, cards, logos, buttons, and menu items are all lists, and they all work in the same way.
+
+<img src="docs/manual/list.png" width="700" alt="A list of people: 1 is the six dots, 2 is an empty new row, 3 is the bin, and 4 is Add item">
+
+- **Change the order** (1): drag the row by the six dots.
+- **Open a row** (2): click its name. Click again to close it.
+- **Remove a row** (3): click the bin, and then **Remove**. Nothing disappears from the website until you save. Wrong one? Use **Draft > Discard**.
+- **Add a row** (4): click **Add item**. A new, **empty row** appears at the end. It is closed, so click it to open it and fill it in.
+
+### Add a team member
+
+1. Prepare a **square** photo of at most 1 MB. About 480 by 480 pixels is enough. [Squoosh](https://squoosh.app) makes a photo smaller for free, in your browser.
+2. Click **Website pages > Our Team**.
+3. Under **People**, click **Add item**, and then click the new empty row to open it.
+4. Fill in the **Name** and the **Role**. Press Enter in the Role box to start a second line.
+5. Under **Photo**, click **Upload** and choose the photo.
+6. Paste the full **LinkedIn** address if there is one, starting with `https://`. Otherwise, leave it empty.
+7. Drag the row to the right place, and click **Save**.
+
+<img src="docs/manual/team-member.png" width="600" alt="The form of a team member, with a name, a role of two lines, a photo, and LinkedIn">
+
+To change a photo, click the small bin on it and upload a new one. To remove a person, click the bin at the end of their row, then **Remove**, and save.
+
+The large block about the director is a separate part of the form, called **Leadership**.
+
+### Add a project with the editor
+
+1. Open the right page under **Website pages**: **Projects We Coordinate & Lead**, **Projects We Contribute To**, or **Past Projects**.
+2. In the list of projects, click **Add item**, and click the new empty row to open it.
+3. Fill in the form. Open an existing project next to it to see what goes where:
+   - **Label above the name:** for example "Work Package Leader"
+   - **Full name or subtitle:** what the short name stands for
+   - **Our role** and **Highlights:** these may stay empty
+   - **Logo:** see below
+   - **Link to the project:** the text on the button, such as "Learn More →", and the full address, such as `https://xshare-project.eu`
+4. Click **Save**.
+
+For the logo, click **Select** instead of **Upload**, and open the folder **logos**. Choose a logo that is already there, or click **Upload** in that window to add one. This way, all logos stay together.
+
+When a project ends, add it to **Past Projects** and remove it from the other page. The row of logos on the European Projects page is a list of its own: **European Projects > Logos**.
+
+### Write an article
+
+1. Click **News articles**, and then **Write an article**.
+2. Fill in the form:
+
+   | Box | What to write |
+   | --- | --- |
+   | **Title** | Short and clear. The address of the article is made from it |
+   | **Draft** | Switch it on if the article is not ready for the website |
+   | **Date** | The newest article is shown first |
+   | **Place**, **Author** | Not required. They appear under the title, next to the date |
+   | **Summary** | One or two sentences, shown in italics under the title |
+   | **Picture at the top** | Also used when somebody shares the article |
+   | **Description of the picture** | What you see in the picture. It is read aloud to blind visitors |
+   | **Article** | The text itself, see below |
+   | **Link** and **Text** of the button at the end | Not required, for example a link to the event |
+
+3. Click **Create entry**. The message **File created** appears. Without **Draft**, the article is on the website about two minutes later.
+
+To change an article later, click it in the list, change it, and click **Save**. Changing the title later does not change the address, so links that people already shared keep working.
+
+#### Format the text
+
+**Select some words**, and a small bar appears for bold, italic, and links:
+
+<img src="docs/manual/format-bar.png" width="650" alt="The bar above selected words, with bold, italic, and the link button at the end">
+
+On a new line, **type `/`**, and a list appears with everything you can insert:
+
+<img src="docs/manual/insert-menu.png" width="650" alt="The list after typing a slash, with headings, lists, image, table, and quote">
+
+| I want... | Do this |
+| --- | --- |
+| A heading | Type `/` and choose **Heading 2**. Use **Heading 3** for a heading below it. **Heading 1** is already used for the title |
+| A list | Type `/` and choose **Bulleted list** or **Numbered list**. Press Enter twice to stop |
+| A light blue box | Type `/` and choose **Quote** |
+| A link | Select the words, click the chain at the end of the bar, paste the address, and press Enter. For our own pages, leave out the first part: `/about/our-team/` |
+| A picture | Type `/` and choose **Image**. Click a picture, or click **Upload** first. Then click **Select** |
+| A description for that picture | Click the picture in the text, then **ALT** in the bar, and write what it shows |
+| A PDF inside the article | See [Show a PDF in an article](#show-a-pdf-in-an-article) |
+
+Are you copying text from Word? Paste it with `Ctrl + Shift + V` (`Cmd + Shift + V` on a Mac). This leaves the colours and fonts of Word behind. Then add the headings again.
+
+### Pictures and PDFs
+
+Before you upload a picture:
+
+- **At most 1 MB.** Photos from a phone are usually larger, and the editor refuses them. Open the photo in [Squoosh](https://squoosh.app), choose a width of about 1600 pixels under **Resize**, and download the result.
+- **JPG, PNG, WebP, or GIF.** An iPhone often saves photos as HEIC, which the editor does not accept. Export those as JPG first.
+- **Only pictures we may use.** Ask the photographer, and ask the people in the photo.
+
+#### Change a picture on a page
+
+1. Open the form of the page and find the picture.
+2. Click the small bin on the picture. This only removes it from the page, the file is kept.
+3. Click **Upload** for a new picture, or **Select** for one that is already on the website.
+4. Change the **Description of the picture** too, if there is one, and click **Save**.
+
+#### Replace a file everywhere
+
+Open **Pictures** or **Documents**, and upload a new file with exactly the same name to the same folder. The editor asks what to do: choose **Replace**. Every page that uses the file now shows the new one.
+
+#### Show a PDF in an article
+
+1. Click **Documents**, and then **Upload**. The PDF can be at most 20 MB.
+2. Look at the name in the list. The editor changes spaces and capital letters, so `Annual Report 2026.pdf` becomes `annual-report-2026.pdf`.
+3. In the article, start a new line and type a title for the PDF, for example "Annual report 2026".
+4. Select those words, click the chain, type `/documents/annual-report-2026.pdf`, and press Enter.
+
+If the link is alone on its line, visitors can read the PDF inside the article and download it. In the middle of a sentence, it is an ordinary link.
+
+> [!WARNING]
+> Do not rename, move, or delete a picture or PDF under **Pictures** or **Documents** while a page still uses it. The page would look for a file that is no longer there, and the website stops updating until this is fixed.
+
+### Make a new page
+
+1. Click **Extra pages**, and then **Add a page**.
+2. Fill in the **Title** (1) and the **Address** (2). The address comes after the name of the website. Use small letters, numbers, and hyphens, with a slash on both sides: `/our-events/`.
+3. Write the text in the same way as [an article](#format-the-text). Not ready yet? Switch on **Draft** (3).
+4. Click **Create entry** (4).
+
+<img src="docs/manual/new-page.png" width="800" alt="The form of a new page: 1 is the title, 2 is the address, 3 is the Draft switch, and 4 is Create entry">
+
+The page is now online, but nobody can find it yet. So add it to the menu, or link to it from another page.
+
+Think about the address before you save. If you change it later, old links to the page stop working.
+
+### Change the menu with the editor
+
+1. Click **On every page > Menu**. You see the items at the top of the website.
+2. For a new item in the main menu, click the last **Add item** on the page. For an item in a drop-down menu, open the item above it first, for example **About**, and click **Add item** under **Drop-down menu**.
+3. Click the new empty row to open it, and type the **Text** that visitors see.
+4. Click the box **Page on this website** and type `/`. A list of all pages appears. Type a few more letters to make it shorter, and **click the right page**.
+5. Click **Save**.
+
+<img src="docs/manual/choose-page.png" width="650" alt="After typing /our, the list shows Our Events and Our Team">
+
+This box works in the same way for every button and card on the website. Three more things:
+
+- **Your new page is not in the list?** Save the page first, and then reload the menu form.
+- **Never link to a draft.** The list shows drafts too, but they are not on the website. The link would lead nowhere, and the website stops updating until this is fixed.
+- **Or another link** is for everything else: another website (`https://...`), an email address (`mailto:name@iscte-iul.pt`), a PDF (`/documents/flyer.pdf`), or a news article (`/news/workshop-in-porto/`). If you fill it in, the box above it is ignored.
+
+### Delete or hide something
+
+**To hide** an article or an extra page, open it, switch on **Draft**, and save. You can bring it back at any time. This is usually better than deleting.
+
+**To delete** it, open it, click the three dots at the top right, and choose **Delete**.
+
+<img src="docs/manual/delete.png" width="700" alt="The menu behind the three dots, with Duplicate, Rename, and Delete">
+
+Before you hide or delete a page, **remove the links to it first**: from the menu, the footer, and other pages. Otherwise, the website finds a link that leads nowhere, and it stops updating until this is fixed.
+
+In the same menu, **Duplicate** opens a copy, which is useful for an article that looks like an earlier one. Change the title and the date (or the address of a page), and click **Create entry**. Don't use **Rename**, because it changes the address of an article. To change a title, change the **Title** box.
+
+The pages under **Website pages** cannot be deleted, so you cannot lose them by accident.
+
+### Undo a change
+
+- **Not saved yet?** Click **Draft > Discard** at the top right.
+- **Already saved?** Open the form again, put the old text back, and save.
+- **Forgot the old text?** Open the [list of all changes](../../commits/main). It is public, so you don't need an account. Click your change: red is the old text, and green is the new text. Copy the old text back into the form.
+- **Deleted an article, a page, or a file?** Ask the people who look after the website. Nothing is ever really gone, and they can bring it back.
+
+The clock next to **Save** shows when the form was changed before.
+
+### Questions and problems
+
+**The editor does not save, and some boxes turn red.**
+A required box is empty, or something is not written in the right way. Look for a red message under a box, such as "members.people.9.photo is required". The last word tells you which box it is: here, the photo. The names of other rows can also turn red, but nothing is wrong with them. If you added a row that you don't need, remove it with the bin.
+
+<img src="docs/manual/required.png" width="600" alt="An empty row with red boxes for the name and the role">
+
+**I saved, but the website still shows the old text.**
+Wait five minutes, and reload the page with `Ctrl + F5` (`Cmd + Shift + R` on a Mac). Still the same? Then your change contains something that the website cannot publish, usually a link to a page or a file that does not exist. The old version simply stays online. Look at your last change: did you type an address yourself, or delete a page or a picture? Correct it and save again. The people who look after the website also receive a message with the exact reason.
+
+**"... exceeds the 1 MB limit."**
+The picture is too large. Make it smaller with [Squoosh](https://squoosh.app) and upload it again.
+
+**"Your changes are ready to combine" or "Some changes need your review".**
+A colleague saved the same form while you were working on it. No harm done. If you both changed the same box, choose which text to keep. Then click **Save changes**.
+
+**I cannot sign in, or I see no project.**
+You probably used another address than the one in the invitation. Sign out, and sign in with the right one. The code is only valid for five minutes, so click **Resend code** if it took longer.
+
+**I cannot find a text.**
+Look under **On every page > Small texts** for words that appear on many pages. The email address of the website, the choices in the language menu, and the settings of the Join form are not in the editor. Ask the people who look after the website to change those.
+
+**What about the other languages?**
+Write in English only. Visitors who choose another language see an automatic translation.
+
+**The editor looks different from the pictures here.**
+Pages CMS is made by others and gets updates, so a button may move. The names of our own pages and boxes stay the same.
+
+### Before you click Save
+
+- [ ] Did I read the text once more, and check the names?
+- [ ] Does every picture have a description?
+- [ ] Did I choose pages from the list instead of typing the address?
+- [ ] Is there nothing confidential in it? **Saving is publishing.** Even a draft or a deleted text can be found by anybody in the public repository.
+
+And after a few minutes: look at the page on the website, also on your phone.
+
+**Who can use the editor?** Only people with write access to the repository, and people they invited by email. See [Connect the visual editor](#connect-the-visual-editor).
 
 ## 2. Change a text on GitHub
 
