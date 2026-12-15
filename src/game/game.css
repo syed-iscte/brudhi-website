@@ -408,7 +408,8 @@ body[data-screen="results"] .scenery .village {
 }
 .title-text {
   max-width: 640px;
-  margin-top: clamp(4px, 5vh, 60px);
+  /* Short screens need the space for the village and the moon. */
+  margin-top: clamp(12px, 30vh - 155px, 150px);
   text-align: center;
   margin-inline: auto;
 }
