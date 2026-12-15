@@ -3,6 +3,12 @@
     "title": "BRU_Digital Health International",
     "description": "BRUDHI is a Lisbon-based digital health research and innovation initiative advancing interoperability, AI, One Health, and international collaboration."
   },
+  "banner": {
+    "show": true,
+    "title": "Merry Christmas and a Happy New Year from BRUDHI!",
+    "text": "Silas Silo has locked away the village's health data. Can you set it free?",
+    "button": { "label": "Play our Christmas game", "url": "/christmas-game/" }
+  },
   "hero": {
     "images": [
       "/images/home/hero-lisbon-panorama.jpg",

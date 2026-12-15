@@ -92,6 +92,10 @@ export const contentSchemas = {
 
   home: z.strictObject({
     seo,
+    /** The strip above the slideshow, for example for the Christmas game. */
+    banner: z
+      .strictObject({ show: z.boolean().default(false), title: text, text: text.optional(), button: link })
+      .optional(),
     hero: z.strictObject({ images: z.array(image).min(1), title: text, text, buttons: list(link) }),
     about: z.strictObject({ image, alt: text, title: text, paragraphs, button: link }),
     explore: z.strictObject({

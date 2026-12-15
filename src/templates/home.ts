@@ -16,10 +16,19 @@ function slideshow(count: number): Html {
 }
 
 export function home(ctx: Context): PageOutput {
-  const { hero, about, explore, globalHealthRecord, news } = ctx.content.home;
+  const { banner, hero, about, explore, globalHealthRecord, news } = ctx.content.home;
   return {
     head: slideshow(hero.images.length),
     main: html`<div class="brudhi-page">
+${
+  banner?.show &&
+  html`<aside class="brudhi-banner">
+<div class="brudhi-banner-inner">
+<p><strong>${rich(banner.title)}</strong>${banner.text && html` <span>${rich(banner.text)}</span>`}</p>
+${ctx.button(banner.button, "brudhi-btn white")}
+</div>
+</aside>`
+}
 <section id="home" class="brudhi-hero">
 <div class="brudhi-hero-slides">
 ${each(

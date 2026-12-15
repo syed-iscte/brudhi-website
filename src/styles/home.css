@@ -313,3 +313,35 @@
 .brudhi-news-card h3 a:hover {
   color: var(--brand);
 }
+
+/* The strip above the slideshow, for example for the Christmas game. */
+.brudhi-banner {
+  background: #2f0b46;
+  color: #fff;
+}
+.brudhi-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 26px;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 14px 32px;
+}
+.brudhi-banner p {
+  margin: 0;
+  font-size: 18px;
+}
+.brudhi-banner strong {
+  color: #f2c14e;
+}
+.brudhi-banner .brudhi-btn {
+  padding: 10px 22px;
+}
+@media (max-width: 700px) {
+  .brudhi-banner-inner {
+    padding: 14px 20px;
+    text-align: center;
+  }
+}
