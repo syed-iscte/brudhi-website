@@ -1,0 +1,81 @@
+{
+  "title": "The Silo Before Christmas",
+  "subtitle": "A Christmas and New Year escape game about health data",
+  "premise": "Silas Silo has locked away the village's health data. Open four rooms, set the data free, and be back in time for the New Year fireworks.",
+  "greetings": {
+    "christmas": "Merry Christmas",
+    "newYear": "Happy New Year"
+  },
+  "howItWorks": [
+    "The game takes about ten minutes. Open the four rooms of the Health Centre in any order, and then the vault.",
+    "Drag the cards, or tap a card and then the place where it belongs. With a keyboard, use Tab and Enter.",
+    "You have three hints. Fewer mistakes, fewer hints, and a quick finish give you a higher score.",
+    "The game doesn't collect any data. Your progress is only kept in this browser, on this device."
+  ],
+  "panels": [
+    {
+      "title": "Christmas Eve in the village",
+      "text": "The tree is lit and the soup is warm. But up on the hill, Silas Silo has dragged every health record in the village into his big grey silo. \"MINE,\" he says. \"All safe. All locked. All MINE.\""
+    },
+    {
+      "title": "Nothing works any more",
+      "text": "The pharmacy can't see the prescriptions. A traveller's record is stuck at the border. The researchers are still waiting for their results, and the mulled wine is getting cold."
+    },
+    {
+      "title": "That's where you come in",
+      "text": "You are the village's new Data Elf. Four rooms in the Health Centre each hide a key. Find them all, and open the vault before the clock strikes midnight on New Year's Eve."
+    }
+  ],
+  "silas": {
+    "welcome": "Oh, wonderful. A new elf. You won't last until teatime.",
+    "nextRoom": [
+      "One key? Beginner's luck. I have plenty of locks.",
+      "Two keys. I'm not worried. I'm just standing here. Sweating slightly.",
+      "Three! Who taught you this? It's in a library, isn't it? I knew I should have locked the library.",
+      "Four keys. Fine. But nobody opens my vault. Nobody even knows the right order!"
+    ],
+    "returning": "You're back. I had just started to enjoy the silence."
+  },
+  "ending": [
+    {
+      "speaker": "silas",
+      "mood": "shocked",
+      "text": "The vault! Now everybody will take everything! That's what happens when you open a silo!"
+    },
+    {
+      "speaker": "elf",
+      "mood": "calm",
+      "text": "No, Silas. Opening a silo doesn't mean giving everything away. The right data goes to the right person, for the right reason, safely."
+    },
+    {
+      "speaker": "silas",
+      "mood": "soft",
+      "text": "So the pharmacist sees the prescription, but the advertiser gets nothing? And Gran can see who looked at her record?"
+    },
+    {
+      "speaker": "elf",
+      "mood": "calm",
+      "text": "Exactly. And we need somebody who takes safety very seriously. Would you like to be our data holder? With rules, of course."
+    },
+    {
+      "speaker": "silas",
+      "mood": "happy",
+      "text": "Rules? I LOVE rules. Well then. Is there any soup left? Happy New Year, elf."
+    }
+  ],
+  "learnMore": [
+    {
+      "label": "The European Health Data Space (European Commission)",
+      "url": "https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en"
+    },
+    {
+      "label": "MyHealth@EU, for care in another EU country (European Commission)",
+      "url": "https://health.ec.europa.eu/ehealth-digital-health-and-care/digital-health-and-care/electronic-cross-border-health-services_en"
+    },
+    {
+      "label": "Regulation (EU) 2025/327, the full text (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2025/327/oj"
+    },
+    { "label": "The European projects of BRUDHI", "url": "/projects/european/" }
+  ]
+}

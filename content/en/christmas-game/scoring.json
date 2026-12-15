@@ -1,0 +1,7 @@
+{
+  "hints": 3,
+  "room": { "pointsPerStar": 50, "threeStars": { "mistakes": 1 }, "twoStars": { "mistakes": 3 } },
+  "finale": { "points": 200, "lessPerMistake": 25, "atLeast": 100 },
+  "time": { "points": 100, "fullUntilMinutes": 8, "zeroFromMinutes": 20 },
+  "noHintBonus": [100, 60, 30, 0]
+}

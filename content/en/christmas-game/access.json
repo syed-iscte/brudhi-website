@@ -1,0 +1,141 @@
+{
+  "name": "The data access desk",
+  "idea": "Reusing health data, but only by the rules",
+  "task": "Six visitors want to use the village's health data. Who is nice, and who is naughty?",
+  "silas": "Let me help you. I used to say no to everybody. Now I'll say yes to everybody. What could go wrong?",
+  "done": "The desk is empty, and no data went out of the door in a sack.",
+  "question": "Is this a permitted use of health data?",
+  "deliveryQuestion": "Nice! And what is the safest way to let them work with the data?",
+  "perGame": 6,
+  "delivery": {
+    "statistics": {
+      "label": "Anonymous statistics",
+      "hint": "Only numbers and totals, nobody can be recognised",
+      "why": "Statistics are very safe, but they wouldn't answer this question. Read the request again."
+    },
+    "secure": {
+      "label": "A secure environment",
+      "hint": "They work with data without names, in a protected place that the data never leaves",
+      "why": "That's safe, but it's more than they need. Is there a way without any data about single people?"
+    },
+    "copy": {
+      "label": "A copy on their own computers",
+      "hint": "Easy and quick",
+      "why": "Never this one. Personal health data may not be downloaded from the secure environment."
+    }
+  },
+  "badAdvice": [
+    "Hand it all over, it's Christmas!",
+    "They asked so nicely. Give them two copies.",
+    "Put it on a USB stick. What's the worst that could happen?",
+    "Rules? On New Year's Eve? Live a little!",
+    "Just email it. Everybody emails things.",
+    "I trust them completely. I met them four minutes ago."
+  ],
+  "requests": [
+    {
+      "applicant": "A university",
+      "purpose": "Find out why some people with diabetes get eye problems and others don't",
+      "detail": "They need to follow single patients over ten years, without knowing who they are.",
+      "permitted": true,
+      "delivery": "secure",
+      "why": "Research that helps patients is a permitted purpose. Statistics wouldn't be enough to follow patients over time, so they work with data without names in a secure environment."
+    },
+    {
+      "applicant": "The national health agency",
+      "purpose": "Plan enough hospital beds for the winter flu",
+      "detail": "They need the number of flu patients per region and per week.",
+      "permitted": true,
+      "delivery": "statistics",
+      "why": "Protecting public health is a permitted purpose. Totals are enough for this, so nobody needs to see data about single people."
+    },
+    {
+      "applicant": "A young company",
+      "purpose": "Test a computer program that finds broken bones on scans",
+      "detail": "They need thousands of real scans, without names.",
+      "permitted": true,
+      "delivery": "secure",
+      "why": "Companies can apply too, if the purpose is permitted. Testing health software for patients is one of them, but only in a secure environment."
+    },
+    {
+      "applicant": "The medicines agency",
+      "purpose": "Check whether a new medicine has rare side effects",
+      "detail": "They need to compare the records of single patients, without names.",
+      "permitted": true,
+      "delivery": "secure",
+      "why": "The safety of medicines is in the public interest. Rare side effects only show up in detailed data, so this happens in a secure environment."
+    },
+    {
+      "applicant": "The Ministry of Health",
+      "purpose": "Decide where new vaccination centres are needed",
+      "detail": "They need the number of vaccinated people per town and age group.",
+      "permitted": true,
+      "delivery": "statistics",
+      "why": "Making health policy is a permitted purpose for public bodies. Totals are enough to plan vaccination centres."
+    },
+    {
+      "applicant": "A nursing school",
+      "purpose": "Teach students how infections spread in a hospital",
+      "detail": "They need charts with the number of infections per month.",
+      "permitted": true,
+      "delivery": "statistics",
+      "why": "Teaching in health care is a permitted purpose. Charts with totals are enough, so anonymous statistics are the safest choice."
+    },
+    {
+      "applicant": "An insurance company",
+      "purpose": "Set higher prices for people with a chronic illness",
+      "detail": "They want a list of diagnoses per customer.",
+      "permitted": false,
+      "why": "Health data from this system may never be used to raise somebody's insurance price or to refuse them a contract."
+    },
+    {
+      "applicant": "An employer",
+      "purpose": "See which job applicants are often ill",
+      "detail": "They promise to be very discreet about it.",
+      "permitted": false,
+      "why": "Using health data to decide about a job offer is prohibited, however discreet they are."
+    },
+    {
+      "applicant": "An advertising agency",
+      "purpose": "Show tissue adverts to people with hay fever",
+      "detail": "They call it \"a personal experience\".",
+      "permitted": false,
+      "why": "Advertising and marketing are prohibited uses, even for very soft tissues."
+    },
+    {
+      "applicant": "A bank",
+      "purpose": "Check the health of people who ask for a loan",
+      "detail": "They want to refuse loans to people who may become ill.",
+      "permitted": false,
+      "why": "Health data may not be used to refuse a loan or to make its conditions worse."
+    },
+    {
+      "applicant": "A tobacco company",
+      "purpose": "Design an e-cigarette that is harder to give up",
+      "detail": "They call it \"customer loyalty\".",
+      "permitted": false,
+      "why": "Developing products that harm people or make them addicted is a prohibited use."
+    },
+    {
+      "applicant": "A landlord",
+      "purpose": "Avoid tenants who are often ill",
+      "detail": "He would like a list, please. Sorted by street.",
+      "permitted": false,
+      "why": "Decisions that harm people because of their health data are prohibited."
+    }
+  ],
+  "facts": [
+    {
+      "text": "Under the European Health Data Space, health data can be reused for purposes such as research, public health, policy, and teaching. Uses such as advertising, or decisions about insurance, loans, and jobs, are prohibited.",
+      "sourceLabel": "Regulation (EU) 2025/327, Articles 53 and 54",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2025/327/oj",
+      "reviewed": false
+    },
+    {
+      "text": "Every request is checked by a health data access body. If anonymous data is enough, that's what people get. Otherwise, they work with data without names in a secure environment. These rules apply to most health data from 26 March 2029.",
+      "sourceLabel": "Regulation (EU) 2025/327, Articles 66, 68, 73, and 105",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2025/327/oj",
+      "reviewed": false
+    }
+  ]
+}

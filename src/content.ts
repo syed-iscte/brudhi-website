@@ -64,9 +64,9 @@ function withoutEmpty(value: unknown): unknown {
   return result;
 }
 
-const relative = (file: string): string => path.relative(ROOT, file).replaceAll("\\", "/");
+export const relative = (file: string): string => path.relative(ROOT, file).replaceAll("\\", "/");
 
-function readJson(file: string, report: Report): unknown {
+export function readJson(file: string, report: Report): unknown {
   // Windows editors sometimes add an invisible mark at the start of the file.
   const source = fs.readFileSync(file, "utf8").replace(/^﻿/, "");
   try {
@@ -81,7 +81,7 @@ function readJson(file: string, report: Report): unknown {
   }
 }
 
-function validate<T>(
+export function validate<T>(
   schema: z.ZodType<T>,
   data: unknown,
   file: string,

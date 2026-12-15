@@ -1,0 +1,67 @@
+{
+  "name": "The border office",
+  "idea": "MyHealth@EU: your health data can travel with you",
+  "task": "Ana from Portugal is on holiday in Finland, without her medicine. Help her prescription to cross the border.",
+  "silas": "Papers, please! And stamps! And then more papers! Nothing crosses my border before spring.",
+  "done": "Ana has her medicine, and nobody had to send a fax.",
+  "steps": {
+    "title": "A prescription on the road",
+    "instruction": "Put the steps in the right order.",
+    "items": [
+      {
+        "text": "The pharmacist in Finland signs in as a health professional.",
+        "why": "First, the system must know who is asking. Not everybody may look up a prescription."
+      },
+      {
+        "text": "Ana shows her ID, and the pharmacist looks her up.",
+        "why": "The right person, so the right prescription."
+      },
+      {
+        "text": "Finland's contact point asks Portugal's contact point for the prescription.",
+        "why": "Each country has a national contact point. They talk to each other through MyHealth@EU."
+      },
+      {
+        "text": "The prescription arrives in a common format that the pharmacist can read.",
+        "why": "This is the sorting shed at work: one format that both countries understand."
+      },
+      {
+        "text": "Ana gets her medicine, and Portugal is told that it was handed out.",
+        "why": "This way, nobody can collect the same prescription twice by accident."
+      }
+    ]
+  },
+  "sorting": {
+    "title": "What can travel already?",
+    "instruction": "Some data can already travel between the countries that have joined. Other data will follow later.",
+    "places": [
+      {
+        "name": "Travels today",
+        "cards": [{ "text": "Patient summary" }, { "text": "Electronic prescription" }],
+        "why": "Countries that have joined MyHealth@EU can already exchange these two."
+      },
+      {
+        "name": "Coming later",
+        "cards": [
+          { "text": "Medical images" },
+          { "text": "Laboratory results" },
+          { "text": "Hospital discharge report" }
+        ],
+        "why": "This one belongs to the second group. All EU countries must be able to exchange it from March 2031."
+      }
+    ]
+  },
+  "facts": [
+    {
+      "text": "Countries that have joined MyHealth@EU can already share patient summaries and electronic prescriptions. Under the European Health Data Space, all EU countries must take part: from 26 March 2029 for these two, and from 26 March 2031 for medical images, test results, and hospital discharge reports.",
+      "sourceLabel": "Regulation (EU) 2025/327, Articles 14, 23, and 105",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2025/327/oj",
+      "reviewed": false
+    },
+    {
+      "text": "In September 2026, the European Commission adopted detailed rules for MyHealth@EU. They describe, for example, how national contact points are tested before they may exchange data.",
+      "sourceLabel": "Implementing Regulation (EU) 2026/2083",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg_impl/2026/2083/oj",
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "pageTitle": "The Silo Before Christmas: a game about health data",
+  "pageDescription": "Silas Silo has locked away the village's health data. Can you set it free before New Year? A free ten-minute game about your health data in Europe, from BRUDHI.",
+  "ranks": [
+    {
+      "id": "apprentice-elf",
+      "name": "Apprentice Elf",
+      "from": 0,
+      "text": "Every Data Elf starts somewhere. Silas is secretly glad that you came.",
+      "shareTitle": "I'm an Apprentice Elf. Can you beat me?"
+    },
+    {
+      "id": "senior-elf",
+      "name": "Senior Elf",
+      "from": 400,
+      "text": "Solid work. The village trusts you with the keys, and with the biscuits.",
+      "shareTitle": "I'm a Senior Elf. Can you beat me?"
+    },
+    {
+      "id": "master-elf",
+      "name": "Master Elf",
+      "from": 700,
+      "text": "Impressive. Silas has asked whether you give lessons.",
+      "shareTitle": "I'm a Master Elf. Can you beat me?"
+    },
+    {
+      "id": "data-elf-of-the-year",
+      "name": "Data Elf of the Year",
+      "from": 900,
+      "text": "The village has named a soup after you. It doesn't get better than this.",
+      "shareTitle": "I'm the Data Elf of the Year. Can you beat me?"
+    }
+  ],
+  "shareDescription": "Silas Silo has locked away the village's health data. Set it free before New Year in this ten-minute game about health data in Europe.",
+  "captions": [
+    {
+      "name": "Friendly",
+      "text": "I scored {score} out of 1,000 and became {rank} in \"The Silo Before Christmas\". 🎄\n\nIt's a ten-minute game about health data in Europe: who may see it, how it travels, and who should never get it. It explains the European Health Data Space better than most slides I've seen.\n\nCan you beat my score?\n{url}"
+    },
+    {
+      "name": "Professional",
+      "text": "How do you explain the European Health Data Space in ten minutes? With a grumpy man in a silo.\n\nThis Christmas and New Year game by BRUDHI covers interoperability, MyHealth@EU, patient rights, and the reuse of health data. I finished as {rank}, with {score} out of 1,000 points.\n\nPlay it here: {url}\n\n#EHDS #DigitalHealth #Interoperability"
+    },
+    {
+      "name": "Short",
+      "text": "{rank}, {score} points, and one reformed data hoarder. 🎆 Happy New Year!\n\nPlay the health data game: {url}"
+    }
+  ]
+}

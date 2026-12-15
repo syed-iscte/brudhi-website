@@ -1,0 +1,93 @@
+{
+  "name": "The sorting shed",
+  "idea": "Interoperability: different systems that understand each other",
+  "task": "Every clinic writes things in its own way. Bring the notes together on one common patient summary.",
+  "silas": "Six clinics, six ways of writing everything. It's chaos. Beautiful, beautiful chaos.",
+  "done": "Every system can read this summary now. That's what interoperability means.",
+  "rounds": [
+    {
+      "title": "Different words, same meaning",
+      "instruction": "Where does each note belong?",
+      "places": [
+        {
+          "name": "Allergies",
+          "cards": [
+            { "text": "Allergie: Penicillin", "from": "Clinic in Germany" },
+            { "text": "Alergia: penicilina", "from": "Hospital in Portugal" }
+          ],
+          "why": "Both notes say the same thing: this person is allergic to penicillin. In an emergency, everybody needs to see that."
+        },
+        {
+          "name": "Current medicines",
+          "cards": [
+            { "text": "Médicaments en cours", "from": "Doctor in France" },
+            { "text": "Farmaci in uso", "from": "Clinic in Italy" }
+          ],
+          "why": "French and Italian, one meaning: the medicines that this person takes now."
+        },
+        {
+          "name": "Vaccinations",
+          "cards": [
+            { "text": "Impfungen", "from": "Doctor in Austria" },
+            { "text": "Vacunas", "from": "Health centre in Spain" }
+          ],
+          "why": "A common format gives vaccinations one fixed place, whatever the local word is."
+        }
+      ]
+    },
+    {
+      "title": "Which day is that?",
+      "instruction": "Turn each date into the standard form: year, month, day.",
+      "places": [
+        {
+          "name": "1980-04-03",
+          "cards": [{ "text": "03/04/1980", "from": "Portugal, where the day comes first" }],
+          "why": "The day comes first in Portugal, so this is 3 April."
+        },
+        {
+          "name": "1980-03-04",
+          "cards": [
+            { "text": "03/04/1980", "from": "A visiting American doctor, who writes the month first" }
+          ],
+          "why": "The same numbers, but another day: 4 March. This is why computers need one standard form."
+        },
+        {
+          "name": "1952-11-12",
+          "cards": [{ "text": "12.11.1952", "from": "Germany, where the day comes first" }],
+          "why": "The day comes first in Germany, so this is 12 November."
+        },
+        { "name": "1952-12-11", "cards": [] }
+      ]
+    },
+    {
+      "title": "The same medicine",
+      "instruction": "Match each medicine with its standard name and unit.",
+      "places": [
+        {
+          "name": "Paracetamol, 500 mg",
+          "cards": [{ "text": "Acetaminophen, 0.5 g", "from": "Note from an American traveller" }],
+          "why": "Acetaminophen is the American name for paracetamol, and 0.5 g is the same as 500 mg."
+        },
+        {
+          "name": "Ibuprofen, 400 mg",
+          "cards": [{ "text": "Ibuprofeno, 0.4 g", "from": "Pharmacy in Portugal" }],
+          "why": "The same substance with a Portuguese name, and 0.4 g is 400 mg."
+        },
+        {
+          "name": "Amoxicillin, 250 mg",
+          "cards": [{ "text": "Amoxicilline, 0.25 g", "from": "Doctor in France" }],
+          "why": "The same antibiotic in French, and 0.25 g is 250 mg."
+        },
+        { "name": "Paracetamol, 50 mg", "cards": [] }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "The European Health Data Space sets one common format for sharing health records. It's called the European electronic health record exchange format, or EEHRxF. It lets different software, devices, and healthcare providers work with the same data.",
+      "sourceLabel": "Regulation (EU) 2025/327, Article 15",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2025/327/oj",
+      "reviewed": false
+    }
+  ]
+}

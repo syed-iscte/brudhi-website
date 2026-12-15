@@ -1,0 +1,54 @@
+{
+  "name": "The rights parlour",
+  "idea": "Your rights over your own health data",
+  "task": "Six villagers are waiting by the fire, and each has a question. Which right helps them?",
+  "silas": "Rights? They have RIGHTS? Over their own data? Who allowed this?",
+  "done": "Six villagers helped. Silas is now reading the rules himself, very quietly.",
+  "instruction": "Match each villager with the right that helps.",
+  "pairs": [
+    {
+      "right": "See my data",
+      "scenario": "Gran wants to read her own health record on her new tablet.",
+      "why": "You can see your own electronic health data, free of charge and in a form that is easy to read (Article 3)."
+    },
+    {
+      "right": "See who looked",
+      "scenario": "\"Who opened my file last week?\" asks the baker.",
+      "why": "You can find out who looked at your data, when, and at which part (Article 9)."
+    },
+    {
+      "right": "Add information",
+      "scenario": "The postman wants his smartwatch readings in his record.",
+      "why": "You can add information yourself. It's marked as yours, and you can't change what a health professional wrote (Article 5)."
+    },
+    {
+      "right": "Have mistakes corrected",
+      "scenario": "The florist's record says she is allergic to flowers. She isn't.",
+      "why": "You can ask online for a correction. A health professional may check it first (Article 6)."
+    },
+    {
+      "right": "Take my data with me",
+      "scenario": "The teacher has a new doctor, and wants his health data to move there too.",
+      "why": "You can have your data sent to another healthcare provider, also in another EU country (Article 7)."
+    },
+    {
+      "right": "Say no to reuse",
+      "scenario": "The carpenter doesn't want her data to be used for research.",
+      "why": "You can opt out of the reuse of your data at any time, without giving a reason, and you can change your mind later (Article 71)."
+    }
+  ],
+  "facts": [
+    {
+      "text": "These rights start to apply in steps. For patient summaries and electronic prescriptions, that's 26 March 2029. For medical images, test results, and hospital discharge reports, it's 26 March 2031. Countries may set some limits, for example to protect patients.",
+      "sourceLabel": "Regulation (EU) 2025/327, Articles 3 to 10 and 105",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2025/327/oj",
+      "reviewed": false
+    },
+    {
+      "text": "You can opt out of the reuse of your health data from 26 March 2029. Under strict conditions, a country may still allow some uses that are important for the public.",
+      "sourceLabel": "Regulation (EU) 2025/327, Articles 71 and 105",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2025/327/oj",
+      "reviewed": false
+    }
+  ]
+}

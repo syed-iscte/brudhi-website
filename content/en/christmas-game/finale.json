@@ -1,0 +1,38 @@
+{
+  "name": "The vault",
+  "idea": "One perfect journey for Ana's data",
+  "task": "Four keys, one last lock. Put the journey of Ana's health data in the right order, from the first visit to the last result.",
+  "silas": "Nobody has ever opened this vault. I forgot the combination myself in October.",
+  "done": "Click. The vault is open, and the clock is about to strike twelve.",
+  "instruction": "Put Ana's data journey in the right order.",
+  "steps": [
+    {
+      "text": "Ana sees her doctor at home, who records the visit in the common European format.",
+      "why": "It starts with good data in a format that every system can read."
+    },
+    {
+      "text": "That evening, Ana checks her record and hides one part from other doctors.",
+      "why": "It's her data. She can see it, and she can restrict who has access to parts of it."
+    },
+    {
+      "text": "On holiday, a doctor in Finland sees her patient summary through MyHealth@EU.",
+      "why": "The data travels safely to the doctor who needs it."
+    },
+    {
+      "text": "Months later, a researcher applies for a permit to use data like Ana's, without names.",
+      "why": "Reuse starts with a request and a check, never with a copy in a sack."
+    },
+    {
+      "text": "With the permit, the researcher studies the data in a secure environment. The data never leaves it.",
+      "why": "New knowledge comes out. Personal data doesn't."
+    }
+  ],
+  "facts": [
+    {
+      "text": "The European Health Data Space is Regulation (EU) 2025/327. It entered into force on 26 March 2025, and it applies in steps, with important dates in March 2027, 2029, and 2031.",
+      "sourceLabel": "Regulation (EU) 2025/327, Article 105",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2025/327/oj",
+      "reviewed": false
+    }
+  ]
+}
