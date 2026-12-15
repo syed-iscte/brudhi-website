@@ -353,6 +353,35 @@ test("a finger can drag and swipe a card by its text", async ({ page, browserNam
   await expect(page.locator(".coach.good")).toBeVisible();
 });
 
+test("phones open the share menu, and computers open LinkedIn", async ({ page, isMobile, baseURL }) => {
+  await page.addInitScript(() => {
+    const solved = { mistakes: 0, hints: 0, solved: true };
+    const puzzles = { sorting: solved, border: solved, rights: solved, access: solved, finale: solved };
+    localStorage.setItem(
+      "brudhi-christmas-game",
+      JSON.stringify({ version: 1, puzzles, playedMs: 1000, requests: [0, 1, 2, 3, 4, 5] }),
+    );
+    const calls: unknown[] = [];
+    Object.assign(window, { calls });
+    Object.defineProperty(navigator, "canShare", { value: () => true });
+    Object.defineProperty(navigator, "share", { value: async (data: unknown) => void calls.push(data) });
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text: string) => void calls.push(text) },
+    });
+  });
+  await page.goto("/christmas-game/");
+  await button(page, texts.continue).click();
+  const link = page.getByRole("link", { name: texts.shareLinkedIn });
+  const url = `${baseURL}/christmas-game/${sharing.ranks.at(-1)!.id}/`;
+  await expect(link).toHaveAttribute("href", `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`);
+  await expect(page.getByText(texts.sharePhone)).toHaveCount(isMobile ? 1 : 0);
+  if (!isMobile) return;
+  await link.click();
+  const calls = () => page.evaluate(() => (window as unknown as { calls: unknown[] }).calls);
+  expect(await calls()).toEqual([await page.locator("#caption").inputValue(), { url }]);
+  expect(page.url()).toBe(`${baseURL}/christmas-game/`);
+});
+
 async function drag(page: Page, from: Locator, to: Locator): Promise<void> {
   // The places may be below the edge of a small screen. Holding the card there scrolls the page.
   const start = (await from.boundingBox())!;

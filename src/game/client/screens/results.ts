@@ -150,6 +150,27 @@ function shareSection(app: App, result: { score: number; rank: string; url: stri
       status.textContent = texts.cardFailed;
     });
 
+  /**
+   * LinkedIn's share link always opens the browser on a phone, even when the app is there.
+   * The share menu of the phone opens the app.
+   */
+  const phoneShare: ShareData = { url: result.url };
+  const onPhone = matchMedia("(pointer: coarse)").matches && (navigator.canShare?.(phoneShare) ?? false);
+  const linkedIn = h(
+    "a",
+    { class: "btn btn-main btn-linkedin", href: linkedInLink(result.url), ...outside },
+    texts.shareLinkedIn,
+  );
+  if (onPhone)
+    linkedIn.addEventListener("click", (event) => {
+      event.preventDefault();
+      void copy(text.value);
+      navigator.share(phoneShare).catch((error: unknown) => {
+        // "AbortError" means that the player closed the menu. After anything else, the link still works.
+        if (!(error instanceof DOMException && error.name === "AbortError")) location.href = linkedIn.href;
+      });
+    });
+
   async function share(): Promise<void> {
     if (!file) return;
     try {
@@ -168,7 +189,8 @@ function shareSection(app: App, result: { score: number; rank: string; url: stri
     h(
       "div",
       { class: "row" },
-      h("a", { class: "btn btn-main btn-linkedin", href: linkedInLink(result.url), ...outside }, texts.shareLinkedIn),
+      linkedIn,
+      onPhone && h("p", { class: "share-phone" }, texts.sharePhone),
       shareButton,
       download,
     ),

@@ -209,6 +209,7 @@ export const gameSchemas = {
     shareTitle: text,
     shareText: text,
     shareLinkedIn: text,
+    sharePhone: text,
     shareDevice: text,
     downloadCard: text,
     captionLabel: text,
