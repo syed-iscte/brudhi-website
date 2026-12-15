@@ -64,6 +64,7 @@ client/       what people see: screens, rooms, puzzles, drawings, sound, and the
 - **Drawings** are SVG code in `client/art.ts`, all made for this game.
 - **Sound** is off until the player switches it on, and it is made in the browser, without audio files.
 - **Reduced motion:** there is no falling snow, no fireworks, and no movement for people who ask for less of it.
+- **Slow devices:** the snow disappears after a few seconds when a device cannot keep up, so the game stays smooth.
 - **The heading font** is [Fredoka](https://github.com/hafontia/Fredoka-One), from our own website. Its licence is in `public/fonts/`.
 
 ## After Christmas

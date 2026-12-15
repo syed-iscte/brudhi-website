@@ -1,4 +1,7 @@
-/** Snow and, at midnight, the New Year fireworks. Stands still for people who prefer less motion. */
+/**
+ * Snow and, at midnight, the New Year fireworks.
+ * Stands still for people who prefer less motion. Slow devices get no snow at all.
+ */
 import { reducedMotion } from "./dom.ts";
 
 type Mode = "snow" | "fireworks";
@@ -17,6 +20,8 @@ interface Spark {
   life: number;
   color: string;
 }
+/** Milliseconds between two pictures. Above this, the animation also slows down the game. */
+const SLOW = 45;
 const COLORS = ["#f2c14e", "#e07a5f", "#b58ad0", "#f3edfb", "#7fb89a"];
 
 export class Sky {
@@ -28,6 +33,7 @@ export class Sky {
   #sparks: Spark[] = [];
   #last = 0;
   #nextBang = 0;
+  #slowFrames = 0;
 
   constructor(canvas: HTMLCanvasElement, onBang: () => void) {
     this.#canvas = canvas;
@@ -42,14 +48,13 @@ export class Sky {
   show(mode: Mode): void {
     this.#mode = mode;
     this.#nextBang = 0;
-    if (reducedMotion()) this.#still();
+    if (this.#quiet) this.#still();
   }
 
   #resize(): void {
-    const scale = Math.min(devicePixelRatio, 2);
-    this.#canvas.width = innerWidth * scale;
-    this.#canvas.height = innerHeight * scale;
-    this.#ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    // Snow does not need the sharpness of a phone screen, and more pixels make slow phones stutter.
+    this.#canvas.width = innerWidth;
+    this.#canvas.height = innerHeight;
     this.#flakes = Array.from({ length: Math.min(90, Math.round(innerWidth / 11)) }, () => ({
       x: Math.random() * innerWidth,
       y: Math.random() * innerHeight,
@@ -57,11 +62,18 @@ export class Sky {
       speed: 14 + Math.random() * 34,
       phase: Math.random() * 7,
     }));
-    if (reducedMotion()) this.#still();
+    if (this.#quiet) this.#still();
+  }
+
+  get #slow(): boolean {
+    return this.#slowFrames > 20;
+  }
+  get #quiet(): boolean {
+    return reducedMotion() || this.#slow;
   }
 
   #start(): void {
-    if (reducedMotion()) {
+    if (this.#quiet) {
       this.#still();
       return;
     }
@@ -72,7 +84,7 @@ export class Sky {
   /** One quiet picture instead of an animation. */
   #still(): void {
     this.#ctx.clearRect(0, 0, innerWidth, innerHeight);
-    this.#drawSnow();
+    if (!this.#slow) this.#drawSnow();
     this.#sparks = [];
     if (this.#mode !== "fireworks") return;
     this.#bang(innerWidth * 0.2, innerHeight * 0.2);
@@ -86,7 +98,11 @@ export class Sky {
   }
 
   readonly #frame = (now: number): void => {
-    if (reducedMotion()) return;
+    this.#slowFrames = Math.max(0, this.#slowFrames + (now - this.#last > SLOW ? 1 : -1));
+    if (this.#quiet) {
+      this.#still();
+      return;
+    }
     // Browsers pause hidden pages. The limit prevents a jump when the player returns.
     const seconds = Math.min(0.05, (now - this.#last) / 1000);
     this.#last = now;

@@ -3,6 +3,8 @@ const START = 7;
 const EDGE = 70;
 /** The comments cover the bottom of the screen. */
 const BOTTOM = 130;
+/** Pixels per millisecond. */
+const SPEED = 0.42;
 
 export interface DragOptions {
   targets: () => readonly HTMLElement[];
@@ -34,14 +36,15 @@ export function draggable(card: HTMLElement, { targets, onDrop }: DragOptions): 
   };
 
   /** Scrolls the page while the card is held near the top or the bottom of the screen. */
-  const scroll = (): void => {
+  const scroll = (before: number) => (now: number): void => {
     if (!dragging) return;
-    const step = pointer.y > innerHeight - BOTTOM ? 7 : pointer.y < EDGE ? -7 : 0;
-    if (step) {
-      scrollBy(0, step);
+    const way = pointer.y > innerHeight - BOTTOM ? 1 : pointer.y < EDGE ? -1 : 0;
+    if (way) {
+      // The same speed on slow and fast phones, but never a jump.
+      scrollBy(0, way * Math.max(1, Math.min(40, (now - before) * SPEED)));
       move();
     }
-    requestAnimationFrame(scroll);
+    requestAnimationFrame(scroll(now));
   };
 
   const stop = (): void => {
@@ -65,7 +68,7 @@ export function draggable(card: HTMLElement, { targets, onDrop }: DragOptions): 
       dragging = true;
       card.setPointerCapture(event.pointerId);
       card.classList.add("dragging");
-      requestAnimationFrame(scroll);
+      requestAnimationFrame(scroll(performance.now()));
     }
     move();
   });
