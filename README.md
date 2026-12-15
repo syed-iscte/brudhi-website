@@ -42,6 +42,7 @@ The editor is called [Pages CMS](https://app.pagescms.org). It shows every page 
 | Show or replace a picture or a PDF | [Pictures and PDFs](#pictures-and-pdfs) |
 | Make a new page | [Make a new page](#make-a-new-page) |
 | Change the menu | [Change the menu with the editor](#change-the-menu-with-the-editor) |
+| Change the Christmas game, or switch off its strip on Home | [The Christmas game](#the-christmas-game) |
 | Take something off the website | [Delete or hide something](#delete-or-hide-something) |
 | Undo a mistake | [Undo a change](#undo-a-change) |
 | Find out why something does not work | [Questions and problems](#questions-and-problems) |
@@ -71,6 +72,7 @@ Everything is in the list on the left. On a phone, tap the button at the top lef
 | 1 | **News articles** | The articles on the News page |
 | 2 | **Website pages** | Home, About, Our Team, the project pages, Knowledge Repository, Join Us, and the News page |
 | 3 | **Extra pages** | Pages that you and your colleagues add |
+| | **Christmas game** | The story, puzzles, and facts of [the game](#the-christmas-game) (added later, so it is not in the picture) |
 | 4 | **On every page** | The menu, the purple footer, and small texts such as "Search" |
 | 5 | **Pictures** and **Documents** | All pictures and PDFs on the website |
 
@@ -251,6 +253,30 @@ This box works in the same way for every button and card on the website. Three m
 - **Never link to a draft.** The list shows drafts too, but they are not on the website. The link would lead nowhere, and the website stops updating until this is fixed.
 - **Or another link** is for everything else: another website (`https://...`), an email address (`mailto:name@iscte-iul.pt`), a PDF (`/documents/flyer.pdf`), or a news article (`/news/workshop-in-porto/`). If you fill it in, the box above it is ignored.
 
+### The Christmas game
+
+The game is at `/christmas-game/`. Its texts are under **Christmas game** in the list on the left, with one form for the story, one for each room, and one for the results.
+
+**Switch the strip on the Home page on or off**
+
+1. Click **Website pages > Home**, and open **Strip above the slideshow**.
+2. Click the **Show it** switch, and then **Save**.
+
+This only hides the strip. The game stays online, so links in older posts keep working.
+
+**Review a fact**
+
+Every room ends with a fact about health data. Until somebody has checked it, the game says so under the fact.
+
+1. Open the room, for example **The border office**, and then **Facts with the key**.
+2. Open a fact, read it, and compare it with its source.
+3. Correct the text if needed, switch on **Reviewed**, and fill in your name and the date, for example `2026-12-18`.
+4. Click **Save**.
+
+Please read the explanations in the puzzles too, because players learn from those as well.
+
+**Don't change the address of a rank**, under **Results and sharing**. Posts on LinkedIn use it.
+
 ### Delete or hide something
 
 **To hide** an article or an extra page, open it, switch on **Draft**, and save. You can bring it back at any time. This is usually better than deleting.
@@ -343,6 +369,7 @@ All of these are in `content/en/`.
 | Join Us, including the form | `join.json` |
 | News articles | the `news/` folder, one file per article |
 | The closing lines under every news article | `news.json` |
+| The Christmas game | the `christmas-game/` folder, explained in [`src/game/README.md`](src/game/README.md) |
 | The menu at the top | `menu.json` |
 | The purple footer | `footer.json` |
 | Small texts such as "Search", "Menu", or "Page not found" | `interface.json` |
@@ -639,6 +666,7 @@ This is optional, but handy for larger changes, because you see the result immed
 | `npm run check` | Only checks the content |
 | `npm run build` | Checks everything and writes the finished website to `dist/` |
 | `npm run new-language -- pt` | Copies the English texts for a new translation |
+| `npm test` | Tests the Christmas game ([set it up once](src/game/README.md#run-it)) |
 
 ## 11. For developers
 
@@ -656,6 +684,8 @@ src/
   templates/        the HTML of each page
   styles/           the CSS of each page; base.css has the colours, header, and footer
   client/           what runs in the browser: menu, languages, search, form
+  game/             the Christmas game, with its own README
+tests/              plays the Christmas game in real browsers
 scripts/            local preview and new-language
 .github/workflows/  publishes the website
 .pages.yml          the forms of the visual editor

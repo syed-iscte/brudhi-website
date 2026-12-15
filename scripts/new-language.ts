@@ -23,7 +23,11 @@ if (!language || code === "en")
 for (const name of [code, `_${code}`])
   if (fs.existsSync(path.join(CONTENT, name))) stop(`The folder content/${name} already exists.`);
 
-fs.cpSync(path.join(CONTENT, "en"), path.join(CONTENT, `_${code}`), { recursive: true });
+fs.cpSync(path.join(CONTENT, "en"), path.join(CONTENT, `_${code}`), {
+  recursive: true,
+  // The Christmas game is only in English.
+  filter: (source) => path.basename(source) !== "christmas-game",
+});
 console.log(`Created content/_${code} with the English texts.
 
 1. Translate the texts in that folder. Do not change the field names, links or file names.
