@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { build as bundle, transform } from "esbuild";
 import { checkImageSizes, loadEverything, PUBLIC, Report, ROOT } from "./content.ts";
+import { loadGame } from "./game/content.ts";
 import { escape, stripTags } from "./html.ts";
 import { Context } from "./page.ts";
 import { pagesFor } from "./pages.ts";
@@ -29,8 +30,9 @@ export async function buildSite(options: { checkOnly?: boolean } = {}): Promise<
   const report = new Report();
   const files = new Map<string, string>();
   const loaded = loadEverything(report);
+  const game = loadGame(report);
   checkImageSizes(report);
-  if (!loaded) return failure(report);
+  if (!loaded || !game) return failure(report);
   const { site, languages } = loaded;
 
   const assets = await buildAssets();
@@ -39,7 +41,7 @@ export async function buildSite(options: { checkOnly?: boolean } = {}): Promise<
   const translated = languages.map((language) => language.code);
   const addresses: string[] = [];
   for (const language of languages) {
-    const pages = pagesFor(language);
+    const pages = pagesFor(language, game);
     const urls = new Set<string>();
     for (const page of pages) {
       if (urls.has(page.url)) report.error(page.source, `Another page already uses the address ${page.url}`);
@@ -52,7 +54,7 @@ export async function buildSite(options: { checkOnly?: boolean } = {}): Promise<
       const name = ctx.address.slice(1);
       files.set(
         name.endsWith(".html") ? name : `${name}index.html`,
-        layout(ctx, output, { siteUrl, version: assets.version, translated }),
+        (page.layout ?? layout)(ctx, output, { siteUrl, version: assets.version, translated }),
       );
       if (page.hideFromSearch) continue;
       addresses.push(ctx.address);
@@ -100,9 +102,10 @@ export async function buildSite(options: { checkOnly?: boolean } = {}): Promise<
 async function buildAssets(): Promise<{ files: Map<string, string>; version: string }> {
   const files = new Map<string, string>();
   const styles = path.join(SOURCE, "styles");
-  for (const name of fs.readdirSync(styles)) {
-    const source = fs.readFileSync(path.join(styles, name), "utf8");
-    files.set(name, (await transform(source, { loader: "css", minify: true })).code);
+  const sheets = fs.readdirSync(styles).map((name) => path.join(styles, name));
+  for (const file of [...sheets, path.join(SOURCE, "game", "game.css")]) {
+    const source = fs.readFileSync(file, "utf8");
+    files.set(path.basename(file), (await transform(source, { loader: "css", minify: true })).code);
   }
   const script = await bundle({
     entryPoints: [path.join(SOURCE, "client", "main.ts")],
@@ -113,6 +116,20 @@ async function buildAssets(): Promise<{ files: Map<string, string>; version: str
     write: false,
   });
   files.set("main.js", script.outputFiles[0]!.text);
+
+  // The game is separate, and each of its rooms is a file that only loads when it is needed.
+  const game = await bundle({
+    entryPoints: { game: path.join(SOURCE, "game", "client", "main.ts") },
+    outdir: "game",
+    chunkNames: "game-[name]-[hash]",
+    bundle: true,
+    splitting: true,
+    minify: true,
+    format: "esm",
+    target: "es2022",
+    write: false,
+  });
+  for (const file of game.outputFiles) files.set(path.basename(file.path), file.text);
   const version = createHash("sha256").update([...files.values()].join()).digest("hex").slice(0, 8);
   return { files, version };
 }

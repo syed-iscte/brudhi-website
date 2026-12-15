@@ -1,17 +1,8 @@
 /** The frame around every page: <head>, header, menu and footer. */
 import { MAIN_LANGUAGE } from "../content.ts";
 import { each, html, raw, rich, type Html } from "../html.ts";
-import { languagePrefix, type Context, type PageOutput } from "../page.ts";
+import { languagePrefix, type Context, type LayoutOptions, type PageOutput } from "../page.ts";
 import type { MenuItem } from "../schema.ts";
-
-export interface LayoutOptions {
-  /** Full website address, such as "https://example.org/brudhi/". Empty while working locally. */
-  siteUrl: string;
-  /** Added to file addresses so that browsers fetch new versions. */
-  version: string;
-  /** Languages that have their own content folder. */
-  translated: readonly string[];
-}
 
 /** The white frame that all pages except Home share. */
 export const frame = (content: Html, gutter = false): Html =>

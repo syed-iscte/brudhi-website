@@ -17,6 +17,7 @@ const TYPES: Record<string, string> = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
+  ".woff2": "font/woff2",
   ".pdf": "application/pdf",
 };
 const RELOAD = `<script>new EventSource("/__changes").onmessage=()=>location.reload()</script>`;

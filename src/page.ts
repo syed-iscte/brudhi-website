@@ -24,7 +24,20 @@ export interface PageDefinition {
   isHome?: boolean;
   hideFromSearch?: boolean;
   render: (ctx: Context) => PageOutput;
+  /** Only for pages that do not use the normal header, menu, and footer, such as the game. */
+  layout?: Layout;
 }
+
+export interface LayoutOptions {
+  /** Full website address, such as "https://example.org/brudhi/". Empty while working locally. */
+  siteUrl: string;
+  /** Added to file addresses so that browsers fetch new versions. */
+  version: string;
+  /** Languages that have their own content folder. */
+  translated: readonly string[];
+}
+
+export type Layout = (ctx: Context, output: PageOutput, options: LayoutOptions) => string;
 
 export const NOT_FOUND = "/404.html";
 

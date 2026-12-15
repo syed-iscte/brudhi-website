@@ -1,5 +1,7 @@
 /** The list of pages: which address shows which content file, template and stylesheet. */
 import type { Article, Language } from "./content.ts";
+import { gamePages } from "./game/page.ts";
+import type { GameContent } from "./game/schema.ts";
 import { NOT_FOUND, type PageDefinition } from "./page.ts";
 import { about } from "./templates/about.ts";
 import { extraPage, news, newsArticle, notFound, search } from "./templates/article.ts";
@@ -31,7 +33,7 @@ const MAIN_PAGES = {
   join: { url: "/join/", render: join },
 } as const;
 
-export function pagesFor(language: Language): PageDefinition[] {
+export function pagesFor(language: Language, game: GameContent): PageDefinition[] {
   const { content, code } = language;
   const ui = content.interface;
 
@@ -73,6 +75,7 @@ export function pagesFor(language: Language): PageDefinition[] {
       ...fromArticle(article, `/${article.slug}/`),
       render: extraPage(article),
     })),
+    ...gamePages(game),
     {
       url: "/search/",
       source: `content/${code}/interface.json`,
