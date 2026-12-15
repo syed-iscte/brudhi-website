@@ -104,6 +104,19 @@ components:
       - { name: title, label: Title, type: string, required: true }
       - { name: text, label: Text, type: text, required: true }
 
+  gameFacts:
+    type: object
+    label: Facts with the key
+    list: { min: 1, collapsible: { collapsed: true, summary: '{text}' } }
+    fields:
+      - { name: text, label: Fact, type: text, required: true }
+      - { name: sourceLabel, label: Name of the source, type: string, required: true }
+      - { name: sourceUrl, label: Link to the source, type: string, required: true, pattern: { regex: '^https://', message: 'Start with "https://".' } }
+      - { name: reviewed, label: Reviewed, type: boolean, default: false, description: Switch this on when you have checked the fact in the source. }
+      - { name: reviewedBy, label: Reviewed by, type: string }
+      # Not a date field, because that one fills in today's date by itself.
+      - { name: lastReviewed, label: Date of the review, type: string, description: 'Year, month, and day, for example 2026-12-18.', pattern: { regex: '^\d{4}-\d{2}-\d{2}$', message: Write the date like 2026-12-18. } }
+
   projects:
     type: object
     label: Projects
@@ -180,6 +193,14 @@ content:
         path: content/en/home.json
         operations: false
         fields:
+          - name: banner
+            label: Strip above the slideshow
+            type: object
+            fields:
+              - { name: show, label: Show it, type: boolean, default: false }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text }
+              - { name: button, component: button, required: true }
           - name: hero
             label: Top of the page
             type: object
@@ -655,6 +676,268 @@ content:
         options: { media: images }
       - { name: link, component: link, label: Link of the button at the end }
       - { name: linkLabel, label: Text on that button, type: string }
+
+  - name: game
+    label: Christmas game
+    type: group
+    items:
+      - name: game-story
+        label: Story
+        icon: BookOpen01
+        type: file
+        path: content/en/christmas-game/story.json
+        operations: false
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: subtitle, label: Subtitle, type: string, required: true }
+          - { name: premise, label: Introduction, type: text, required: true }
+          - name: greetings
+            label: Greeting above the title
+            type: object
+            fields:
+              - { name: christmas, label: Until 26 December, type: string, required: true }
+              - { name: newYear, label: From 27 December, type: string, required: true }
+          - { name: howItWorks, label: How it works, type: text, list: { min: 1 }, required: true }
+          - name: panels
+            label: Story at the start
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{title}' } }
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+          - name: silas
+            label: What Silas says in the Health Centre
+            type: object
+            fields:
+              - { name: welcome, label: At the start, type: text, required: true }
+              - { name: nextRoom, label: 'After one, two, three, and four keys', type: text, list: { min: 4, max: 4 }, required: true }
+              - { name: returning, label: When somebody comes back, type: text, required: true }
+          - name: ending
+            label: Conversation at the end
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{text}' } }
+            fields:
+              - { name: speaker, label: Who speaks, type: select, required: true, options: { values: [{ value: silas, label: Silas }, { value: elf, label: The elf }] } }
+              - { name: mood, label: Face of Silas, type: select, required: true, options: { values: [grumpy, shocked, soft, happy, calm] } }
+              - { name: text, label: Text, type: text, required: true }
+          - name: learnMore
+            label: Links at the end
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{label}' } }
+            fields:
+              - { name: label, label: Text, type: string, required: true }
+              - { name: url, component: page }
+              - { name: website, component: website }
+
+      - name: game-sorting
+        label: The sorting shed
+        icon: PackageOpen
+        type: file
+        path: content/en/christmas-game/sorting.json
+        operations: false
+        fields:
+          - { name: name, label: Name of the room, type: string, required: true }
+          - { name: idea, label: What it is about, type: string, required: true }
+          - { name: task, label: Task, type: text, required: true }
+          - { name: silas, label: What Silas says at the start, type: text, required: true }
+          - { name: done, label: Text with the key, type: text, required: true }
+          - name: rounds
+            label: Rounds
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{title}' } }
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: instruction, label: Question, type: text, required: true }
+              - name: places
+                label: Places
+                type: object
+                list: { collapsible: { collapsed: true, summary: '{name}' } }
+                fields:
+                  - { name: name, label: Name, type: string, required: true }
+                  - name: cards
+                    label: Cards that belong here
+                    type: object
+                    list: { collapsible: { collapsed: true, summary: '{text}' } }
+                    fields:
+                      - { name: text, label: Text, type: string, required: true }
+                      - { name: from, label: Where it comes from, type: string }
+                  - { name: why, label: Explanation, type: text, description: Needed when cards belong here. Leave the cards and this field empty for a place that only confuses. }
+          - { name: facts, component: gameFacts }
+
+      - name: game-border
+        label: The border office
+        icon: Passport01
+        type: file
+        path: content/en/christmas-game/border.json
+        operations: false
+        fields:
+          - { name: name, label: Name of the room, type: string, required: true }
+          - { name: idea, label: What it is about, type: string, required: true }
+          - { name: task, label: Task, type: text, required: true }
+          - { name: silas, label: What Silas says at the start, type: text, required: true }
+          - { name: done, label: Text with the key, type: text, required: true }
+          - name: steps
+            label: Round 1
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: instruction, label: Question, type: text, required: true }
+              - name: items
+                label: Steps in the right order
+                type: object
+                list: { collapsible: { collapsed: true, summary: '{text}' } }
+                fields:
+                  - { name: text, label: Step, type: text, required: true }
+                  - { name: why, label: Explanation, type: text, required: true }
+          - name: sorting
+            label: Round 2
+            type: object
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: instruction, label: Question, type: text, required: true }
+              - name: places
+                label: Places
+                type: object
+                list: { collapsible: { collapsed: true, summary: '{name}' } }
+                fields:
+                  - { name: name, label: Name, type: string, required: true }
+                  - name: cards
+                    label: Cards that belong here
+                    type: object
+                    list: { collapsible: { collapsed: true, summary: '{text}' } }
+                    fields:
+                      - { name: text, label: Text, type: string, required: true }
+                      - { name: from, label: Where it comes from, type: string }
+                  - { name: why, label: Explanation, type: text, description: Needed when cards belong here. Leave the cards and this field empty for a place that only confuses. }
+          - { name: facts, component: gameFacts }
+
+      - name: game-rights
+        label: The rights parlour
+        icon: UserShield01
+        type: file
+        path: content/en/christmas-game/rights.json
+        operations: false
+        fields:
+          - { name: name, label: Name of the room, type: string, required: true }
+          - { name: idea, label: What it is about, type: string, required: true }
+          - { name: task, label: Task, type: text, required: true }
+          - { name: silas, label: What Silas says at the start, type: text, required: true }
+          - { name: done, label: Text with the key, type: text, required: true }
+          - { name: instruction, label: Question, type: string, required: true }
+          - name: pairs
+            label: Villagers and rights
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{right}' } }
+            fields:
+              - { name: right, label: Right, type: string, required: true }
+              - { name: scenario, label: What the villager says, type: text, required: true }
+              - { name: why, label: Explanation, type: text, required: true }
+          - { name: facts, component: gameFacts }
+
+      - name: game-access
+        label: The data access desk
+        icon: Stamp
+        type: file
+        path: content/en/christmas-game/access.json
+        operations: false
+        fields:
+          - { name: name, label: Name of the room, type: string, required: true }
+          - { name: idea, label: What it is about, type: string, required: true }
+          - { name: task, label: Task, type: text, required: true }
+          - { name: silas, label: What Silas says at the start, type: text, required: true }
+          - { name: done, label: Text with the key, type: text, required: true }
+          - { name: question, label: First question, type: string, required: true }
+          - { name: deliveryQuestion, label: Second question, type: string, required: true }
+          - { name: perGame, label: Requests per game, type: number, required: true, options: { min: 2, max: 12 } }
+          - name: delivery
+            label: Ways to use the data
+            type: object
+            fields:
+              - name: statistics
+                label: Anonymous statistics
+                type: object
+                fields:
+                  - { name: label, label: Text on the button, type: string, required: true }
+                  - { name: hint, label: Small text under it, type: string, required: true }
+                  - { name: why, label: Explanation when it is wrong, type: text, required: true }
+              - name: secure
+                label: Secure environment
+                type: object
+                fields:
+                  - { name: label, label: Text on the button, type: string, required: true }
+                  - { name: hint, label: Small text under it, type: string, required: true }
+                  - { name: why, label: Explanation when it is wrong, type: text, required: true }
+              - name: copy
+                label: Copy (always wrong)
+                type: object
+                fields:
+                  - { name: label, label: Text on the button, type: string, required: true }
+                  - { name: hint, label: Small text under it, type: string, required: true }
+                  - { name: why, label: Explanation when it is wrong, type: text, required: true }
+          - { name: badAdvice, label: Bad advice from Silas, type: text, list: { min: 1 }, required: true }
+          - name: requests
+            label: Requests
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{purpose}' } }
+            fields:
+              - { name: applicant, label: Who asks, type: string, required: true }
+              - { name: purpose, label: What they want to do, type: text, required: true }
+              - { name: detail, label: Detail, type: text, required: true }
+              - { name: permitted, label: 'Nice (permitted)', type: boolean, default: false }
+              - { name: delivery, label: Safest way, type: select, description: Only for a nice request., options: { values: [{ value: statistics, label: Anonymous statistics }, { value: secure, label: Secure environment }] } }
+              - { name: why, label: Explanation, type: text, required: true }
+          - { name: facts, component: gameFacts }
+
+      - name: game-finale
+        label: The vault
+        icon: SafeBox
+        type: file
+        path: content/en/christmas-game/finale.json
+        operations: false
+        fields:
+          - { name: name, label: Name of the room, type: string, required: true }
+          - { name: idea, label: What it is about, type: string, required: true }
+          - { name: task, label: Task, type: text, required: true }
+          - { name: silas, label: What Silas says at the start, type: text, required: true }
+          - { name: done, label: Text with the key, type: text, required: true }
+          - { name: instruction, label: Question, type: string, required: true }
+          - name: steps
+            label: Steps in the right order
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{text}' } }
+            fields:
+              - { name: text, label: Step, type: text, required: true }
+              - { name: why, label: Explanation, type: text, required: true }
+          - { name: facts, component: gameFacts }
+
+      - name: game-sharing
+        label: Results and sharing
+        icon: Share08
+        type: file
+        path: content/en/christmas-game/sharing.json
+        operations: false
+        fields:
+          - { name: pageTitle, label: Title for Google and social media, type: string, required: true }
+          - { name: pageDescription, label: Description for Google and social media, type: text, required: true }
+          - name: ranks
+            label: Ranks
+            type: object
+            description: A developer has to draw the LinkedIn pictures again when a name or a title changes.
+            list: { collapsible: { collapsed: true, summary: '{name}' } }
+            fields:
+              - { name: id, label: Address (do not change), type: string, required: true, readonly: true }
+              - { name: name, label: Name, type: string, required: true }
+              - { name: from, label: From this score, type: number, required: true, options: { min: 0, max: 1000 } }
+              - { name: text, label: Text under the rank, type: text, required: true }
+              - { name: shareTitle, label: Title on LinkedIn, type: string, required: true }
+          - { name: shareDescription, label: Text on LinkedIn under the title, type: text, required: true }
+          - name: captions
+            label: Texts for posts
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{name}' } }
+            fields:
+              - { name: name, label: Name, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true, description: 'The game fills in `{score}`, `{rank}`, and `{url}`.' }
 
   - name: every-page
     label: On every page
