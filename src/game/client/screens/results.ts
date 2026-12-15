@@ -1,6 +1,6 @@
 import { ROOMS } from "../../logic/machine.ts";
 import { rankFor, scoreOf } from "../../logic/scoring.ts";
-import { fill, linkedInLink, otherLinks, rankPage } from "../../logic/share.ts";
+import { fill, linkedInLink, otherLinks, phonePost, rankPage } from "../../logic/share.ts";
 import type { App } from "../app.ts";
 import { h, reducedMotion } from "../dom.ts";
 import { scoreCard } from "../scorecard.ts";
@@ -154,8 +154,8 @@ function shareSection(app: App, result: { score: number; rank: string; url: stri
    * LinkedIn's share link always opens the browser on a phone, even when the app is there.
    * The share menu of the phone opens the app.
    */
-  const phoneShare: ShareData = { url: result.url };
-  const onPhone = matchMedia("(pointer: coarse)").matches && (navigator.canShare?.(phoneShare) ?? false);
+  const phoneShare = (): ShareData => phonePost(text.value, result.url, /android/i.test(navigator.userAgent));
+  const onPhone = matchMedia("(pointer: coarse)").matches && (navigator.canShare?.(phoneShare()) ?? false);
   const linkedIn = h(
     "a",
     { class: "btn btn-main btn-linkedin", href: linkedInLink(result.url), ...outside },
@@ -165,7 +165,7 @@ function shareSection(app: App, result: { score: number; rank: string; url: stri
     linkedIn.addEventListener("click", (event) => {
       event.preventDefault();
       void copy(text.value);
-      navigator.share(phoneShare).catch((error: unknown) => {
+      navigator.share(phoneShare()).catch((error: unknown) => {
         // "AbortError" means that the player closed the menu. After anything else, the link still works.
         if (!(error instanceof DOMException && error.name === "AbortError")) location.href = linkedIn.href;
       });

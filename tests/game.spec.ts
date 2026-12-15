@@ -353,7 +353,7 @@ test("a finger can drag and swipe a card by its text", async ({ page, browserNam
   await expect(page.locator(".coach.good")).toBeVisible();
 });
 
-test("phones open the share menu, and computers open LinkedIn", async ({ page, isMobile, baseURL }) => {
+test("phones open the share menu, and computers open LinkedIn", async ({ page, isMobile, browserName, baseURL }) => {
   await page.addInitScript(() => {
     const solved = { mistakes: 0, hints: 0, solved: true };
     const puzzles = { sorting: solved, border: solved, rights: solved, access: solved, finale: solved };
@@ -376,9 +376,13 @@ test("phones open the share menu, and computers open LinkedIn", async ({ page, i
   await expect(link).toHaveAttribute("href", `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`);
   await expect(page.getByText(texts.sharePhone)).toHaveCount(isMobile ? 1 : 0);
   if (!isMobile) return;
+  // The post is the text that the player chose.
+  await page.getByRole("radio", { name: sharing.captions[1]!.name }).click();
+  const text = await page.locator("#caption").inputValue();
+  expect(text).toContain(url);
   await link.click();
-  const calls = () => page.evaluate(() => (window as unknown as { calls: unknown[] }).calls);
-  expect(await calls()).toEqual([await page.locator("#caption").inputValue(), { url }]);
+  const calls = await page.evaluate(() => (window as unknown as { calls: unknown[] }).calls);
+  expect(calls).toEqual([text, browserName === "webkit" ? { text, url } : { text }]);
   expect(page.url()).toBe(`${baseURL}/christmas-game/`);
 });
 
