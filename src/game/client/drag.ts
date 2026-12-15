@@ -14,6 +14,7 @@ export interface DragOptions {
 export function draggable(card: HTMLElement, { targets, onDrop }: DragOptions): void {
   let start: { x: number; y: number; scroll: number } | undefined;
   let dragging = false;
+  let moved = false;
   let over: HTMLElement | undefined;
   let pointer = { x: 0, y: 0 };
 
@@ -48,6 +49,7 @@ export function draggable(card: HTMLElement, { targets, onDrop }: DragOptions): 
   };
 
   const stop = (): void => {
+    removeEventListener("blur", stop);
     start = undefined;
     dragging = false;
     over?.classList.remove("over");
@@ -59,13 +61,20 @@ export function draggable(card: HTMLElement, { targets, onDrop }: DragOptions): 
   card.addEventListener("pointerdown", (event) => {
     if (event.button !== 0 || !event.isPrimary) return;
     start = { x: event.clientX, y: event.clientY, scroll: scrollY };
+    moved = false;
+    addEventListener("blur", stop);
   });
   card.addEventListener("pointermove", (event) => {
     if (!start || !event.isPrimary) return;
+    if (event.buttons === 0) {
+      stop();
+      return;
+    }
     pointer = { x: event.clientX, y: event.clientY };
     if (!dragging) {
       if (Math.hypot(pointer.x - start.x, pointer.y - start.y) < START) return;
       dragging = true;
+      moved = true;
       card.setPointerCapture(event.pointerId);
       card.classList.add("dragging");
       requestAnimationFrame(scroll(performance.now()));
@@ -73,21 +82,25 @@ export function draggable(card: HTMLElement, { targets, onDrop }: DragOptions): 
     move();
   });
   card.addEventListener("pointerup", () => {
-    if (!dragging) {
-      start = undefined;
-      return;
-    }
     const target = over;
-    // The browser also sends a click after a drag. That one should not select the card.
-    const ignore = (event: Event): void => {
-      event.stopImmediatePropagation();
-      event.preventDefault();
-    };
-    card.addEventListener("click", ignore, { capture: true, once: true });
-    setTimeout(() => card.removeEventListener("click", ignore, { capture: true }), 50);
     stop();
     if (target) onDrop(target);
   });
+  // The browser may stop telling us about the pointer, for example because another window opens.
+  // Without these and "blur", the card would hang in the air for ever.
   card.addEventListener("pointercancel", stop);
+  card.addEventListener("lostpointercapture", stop);
+  // The browser also sends a click after a drag. That one should not select the card.
+  // A click from the keyboard has no detail, and always counts.
+  card.addEventListener(
+    "click",
+    (event) => {
+      if (!moved || event.detail === 0) return;
+      moved = false;
+      event.stopImmediatePropagation();
+      event.preventDefault();
+    },
+    { capture: true },
+  );
   card.addEventListener("dragstart", (event) => event.preventDefault());
 }

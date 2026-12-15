@@ -235,6 +235,65 @@ test("cards can be dragged, and requests can be swiped", async ({ page }) => {
   await expect(page.locator(".coach.good")).toBeVisible();
 });
 
+test("a room opens after the connection comes back", async ({ page }) => {
+  await toHub(page);
+  await page.route(/game-rights/, (route) => route.abort());
+  await page.locator('[data-room="rights"]').click();
+  await expect(page.getByRole("alert")).toHaveText(texts.loadFailed);
+  await page.unroute(/game-rights/);
+  await page.getByRole("button", { name: texts.backToHub }).click();
+  await page.locator('[data-room="rights"]').click();
+  await expect(page.locator(".visitor")).toBeVisible();
+});
+
+test("an interrupted drag never leaves a card stuck", async ({ page }) => {
+  await toHub(page);
+  await page.locator('[data-room="sorting"]').click();
+  const place = sorting.rounds[0]!.places[0]!;
+  const note = card(page, place.cards[0]!.text);
+  await expect(note).toBeVisible();
+  await page.waitForTimeout(500);
+  const hold = async (item: Locator): Promise<void> => {
+    const box = (await item.boundingBox())!;
+    await page.mouse.move(box.x + 30, box.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 60, box.y + 40, { steps: 5 });
+  };
+  const letGo = (item: Locator) =>
+    item.evaluate((element) => {
+      for (let id = 0; id < 100; id++) if (element.hasPointerCapture(id)) element.releasePointerCapture(id);
+    });
+
+  // The browser forgets who is holding the card.
+  await hold(note);
+  await expect(page.locator(".dragging")).toHaveCount(1);
+  await letGo(note);
+  await page.mouse.move(5, 5, { steps: 3 });
+  await page.mouse.up();
+  await expect(page.locator(".dragging")).toHaveCount(0);
+  // Another window opens in the middle of a drag.
+  await hold(note);
+  await expect(page.locator(".dragging")).toHaveCount(1);
+  await page.evaluate(() => dispatchEvent(new Event("blur")));
+  await expect(page.locator(".dragging")).toHaveCount(0);
+  await page.mouse.up();
+  // The card still works.
+  await drag(page, note, page.locator(".place").nth(0));
+  await expect(page.locator(".place.filled")).toContainText(place.cards[0]!.text);
+
+  await page.getByRole("button", { name: texts.backToHub }).click();
+  await page.locator('[data-room="access"]').click();
+  const visitor = page.locator(".request");
+  await expect(visitor).toBeVisible();
+  await page.waitForTimeout(500);
+  await hold(visitor);
+  await expect(page.locator(".swiping")).toHaveCount(1);
+  await letGo(visitor);
+  await page.mouse.move(5, 5, { steps: 3 });
+  await page.mouse.up();
+  await expect(page.locator(".swiping")).toHaveCount(0);
+});
+
 async function drag(page: Page, from: Locator, to: Locator): Promise<void> {
   // The places may be below the edge of a small screen. Holding the card there scrolls the page.
   const start = (await from.boundingBox())!;

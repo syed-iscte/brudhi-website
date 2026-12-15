@@ -13,7 +13,7 @@ export function swipeable(card: HTMLElement, onSwipe: (right: boolean) => void):
     card.style.transform = "";
     card.classList.remove("swiping", "to-nice", "to-naughty");
   };
-  const on = (name: "pointerdown" | "pointermove" | "pointerup" | "pointercancel", run: (event: PointerEvent) => void): void =>
+  const on = (name: "pointerdown" | "pointermove" | "pointerup" | "pointercancel" | "lostpointercapture", run: (event: PointerEvent) => void): void =>
     card.addEventListener(name, run, { signal });
 
   card.classList.add("swipeable");
@@ -22,6 +22,10 @@ export function swipeable(card: HTMLElement, onSwipe: (right: boolean) => void):
   });
   on("pointermove", (event) => {
     if (from === undefined) return;
+    if (event.buttons === 0) {
+      reset();
+      return;
+    }
     distance = event.clientX - from;
     if (Math.abs(distance) < 8) return;
     card.setPointerCapture(event.pointerId);
@@ -35,7 +39,10 @@ export function swipeable(card: HTMLElement, onSwipe: (right: boolean) => void):
     reset();
     if (Math.abs(swiped) > FAR_ENOUGH) onSwipe(swiped > 0);
   });
+  // The browser may stop telling us about the pointer, for example because another window opens.
   on("pointercancel", reset);
+  on("lostpointercapture", reset);
+  addEventListener("blur", reset, { signal });
 
   return () => {
     control.abort();

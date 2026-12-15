@@ -893,7 +893,6 @@ body[data-screen="results"] .scenery .village {
   z-index: 10;
   cursor: grabbing;
   opacity: 0.94;
-  pointer-events: none;
   box-shadow: 0 18px 34px rgba(31, 11, 56, 0.6);
 }
 /* Leaves space for the comments at the bottom when the page scrolls to these parts. */
