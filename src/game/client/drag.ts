@@ -89,7 +89,10 @@ export function draggable(card: HTMLElement, { targets, onDrop }: DragOptions): 
   // The browser may stop telling us about the pointer, for example because another window opens.
   // Without these and "blur", the card would hang in the air for ever.
   card.addEventListener("pointercancel", stop);
-  card.addEventListener("lostpointercapture", stop);
+  card.addEventListener("lostpointercapture", (event) => {
+    // A finger starts on the text inside the card. The text loses it when the card takes over.
+    if (event.target === card) stop();
+  });
   // The browser also sends a click after a drag. That one should not select the card.
   // A click from the keyboard has no detail, and always counts.
   card.addEventListener(

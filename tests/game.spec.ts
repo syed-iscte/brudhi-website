@@ -294,6 +294,65 @@ test("an interrupted drag never leaves a card stuck", async ({ page }) => {
   await expect(page.locator(".swiping")).toHaveCount(0);
 });
 
+test("a finger can drag and swipe a card by its text", async ({ page, browserName, hasTouch }) => {
+  test.skip(browserName !== "chromium" || !hasTouch, "Only Chromium can imitate a moving finger.");
+  // A finger works differently from a mouse: the browser ties it to the text, and not to the card.
+  const finger = await page.context().newCDPSession(page);
+  const touch = (type: string, x?: number, y?: number) =>
+    finger.send("Input.dispatchTouchEvent", {
+      type: type as "touchStart",
+      touchPoints: x === undefined || y === undefined ? [] : [{ x, y }],
+    });
+  const middle = async (item: Locator) => {
+    const box = (await item.boundingBox())!;
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+
+  await toHub(page);
+  await page.locator('[data-room="sorting"]').click();
+  const item = sorting.rounds[0]!.places[0]!.cards[0]!;
+  for (const text of [item.text, item.from!]) {
+    const words = card(page, item.text).getByText(text, { exact: true });
+    await expect(words).toBeVisible();
+    await page.waitForTimeout(500);
+    // On a small phone, the comments cover the last cards until the player scrolls.
+    await words.evaluate((element) => element.scrollIntoView({ block: "center" }));
+    const from = await middle(words);
+    await touch("touchStart", from.x, from.y);
+    for (let i = 1; i <= 8; i++) await touch("touchMove", from.x + i * 4, from.y - i * 5);
+    await expect(page.locator(".card.dragging")).toHaveCount(1);
+    await touch("touchEnd");
+    await expect(page.locator(".card.dragging")).toHaveCount(0);
+  }
+
+  // All the way to the right place, which may first have to scroll into view.
+  const words = card(page, item.text).getByText(item.text, { exact: true });
+  const start = await middle(words);
+  await touch("touchStart", start.x, start.y);
+  await touch("touchMove", start.x + 10, start.y + 10);
+  const limit = page.viewportSize()!.height - 129;
+  await expect(async () => {
+    const goal = await middle(page.locator(".place").first());
+    await touch("touchMove", goal.x, Math.min(goal.y, limit + 20));
+    expect(goal.y).toBeLessThan(limit);
+  }).toPass({ timeout: 8000, intervals: [100] });
+  const goal = await middle(page.locator(".place").first());
+  await touch("touchMove", goal.x, goal.y);
+  await touch("touchEnd");
+  await expect(page.locator(".place.filled")).toContainText(item.text);
+
+  await page.getByRole("button", { name: texts.backToHub }).click();
+  await page.locator('[data-room="access"]').click();
+  await expect(page.locator(".request")).toBeVisible();
+  await page.waitForTimeout(500);
+  const { permitted } = await request(page);
+  const from = await middle(page.locator(".purpose"));
+  await touch("touchStart", from.x, from.y);
+  for (let i = 1; i <= 8; i++) await touch("touchMove", from.x + i * (permitted ? 16 : -16), from.y);
+  await touch("touchEnd");
+  await expect(page.locator(".coach.good")).toBeVisible();
+});
+
 async function drag(page: Page, from: Locator, to: Locator): Promise<void> {
   // The places may be below the edge of a small screen. Holding the card there scrolls the page.
   const start = (await from.boundingBox())!;

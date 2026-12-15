@@ -41,7 +41,10 @@ export function swipeable(card: HTMLElement, onSwipe: (right: boolean) => void):
   });
   // The browser may stop telling us about the pointer, for example because another window opens.
   on("pointercancel", reset);
-  on("lostpointercapture", reset);
+  on("lostpointercapture", (event) => {
+    // A finger starts on the text inside the card. The text loses it when the card takes over.
+    if (event.target === card) reset();
+  });
   addEventListener("blur", reset, { signal });
 
   return () => {
