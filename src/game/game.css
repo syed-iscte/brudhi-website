@@ -1307,8 +1307,9 @@ body[data-screen="results"] .scenery .village {
 }
 .midnight {
   color: var(--amber);
-  font: 700 clamp(42px, 10vw, 76px) / 1 var(--round);
+  font: 700 clamp(26px, 9vw, 70px) / 1.08 var(--round);
   text-align: center;
+  text-wrap: balance;
   text-shadow: 0 4px 0 var(--night);
 }
 .friends {
