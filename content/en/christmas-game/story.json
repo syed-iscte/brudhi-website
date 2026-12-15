@@ -2,10 +2,6 @@
   "title": "The Silo Before Christmas",
   "subtitle": "A Christmas and New Year escape game about health data",
   "premise": "Silas Silo has locked away the village's health data. Open four rooms, set the data free, and be back in time for the New Year fireworks.",
-  "greetings": {
-    "christmas": "Merry Christmas",
-    "newYear": "Happy New Year"
-  },
   "howItWorks": [
     "The game takes about ten minutes. Open the four rooms of the Health Centre in any order, and then the vault.",
     "Drag the cards, or tap a card and then the place where it belongs. With a keyboard, use Tab and Enter.",

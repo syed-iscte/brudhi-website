@@ -1,6 +1,5 @@
 import { hasStarted } from "../../logic/machine.ts";
 import { drawRequests } from "../../logic/random.ts";
-import { seasonOn } from "../../logic/season.ts";
 import type { App } from "../app.ts";
 import { dialog, h } from "../dom.ts";
 import { heading, topBar } from "./parts.ts";
@@ -30,7 +29,6 @@ export function titleScreen(app: App): HTMLElement {
     h(
       "div",
       { class: "title-text" },
-      h("p", { class: "greeting" }, story.greetings[seasonOn(new Date())]),
       heading(story.title, "game-title"),
       h("p", { class: "subtitle" }, story.subtitle),
       h("p", { class: "premise" }, story.premise),

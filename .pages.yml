@@ -691,12 +691,6 @@ content:
           - { name: title, label: Title, type: string, required: true }
           - { name: subtitle, label: Subtitle, type: string, required: true }
           - { name: premise, label: Introduction, type: text, required: true }
-          - name: greetings
-            label: Greeting above the title
-            type: object
-            fields:
-              - { name: christmas, label: Until 26 December, type: string, required: true }
-              - { name: newYear, label: From 27 December, type: string, required: true }
           - { name: howItWorks, label: How it works, type: text, list: { min: 1 }, required: true }
           - name: panels
             label: Story at the start

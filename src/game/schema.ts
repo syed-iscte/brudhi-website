@@ -63,7 +63,6 @@ export const gameSchemas = {
     title: text,
     subtitle: text,
     premise: text,
-    greetings: z.strictObject({ christmas: text, newYear: text }),
     howItWorks: some(text),
     panels: some(z.strictObject({ title: text, text })),
     silas: z.strictObject({ welcome: text, nextRoom: z.array(text).length(4), returning: text }),

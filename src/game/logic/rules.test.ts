@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { newGame } from "./machine.ts";
 import { cardsOf, OrderPuzzle, SortPuzzle } from "./puzzle.ts";
 import { drawRequests, mix } from "./random.ts";
-import { seasonOn } from "./season.ts";
 import { fill, linkedInLink, otherLinks, rankPage } from "./share.ts";
 import { forget, load, save, type Store } from "./storage.ts";
 
@@ -111,14 +110,5 @@ describe("sharing", () => {
       "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fexample.org%2Fsite%2Fchristmas-game%2Fmaster-elf%2F",
     );
     for (const link of otherLinks("A & B\n#EHDS")) expect(link.url).toContain("A%20%26%20B%0A%23EHDS");
-  });
-});
-
-describe("the season", () => {
-  it("changes after Boxing Day", () => {
-    expect(seasonOn(new Date(2026, 11, 15))).toBe("christmas");
-    expect(seasonOn(new Date(2026, 11, 26))).toBe("christmas");
-    expect(seasonOn(new Date(2026, 11, 27))).toBe("newYear");
-    expect(seasonOn(new Date(2027, 0, 6))).toBe("newYear");
   });
 });
