@@ -14,7 +14,8 @@ import { Context } from "./page.ts";
 import { pagesFor } from "./pages.ts";
 import { layout } from "./templates/layout.ts";
 
-const DIST = path.join(ROOT, "dist");
+/** The tests have their own folder, so that they also work while "npm start" is running. */
+const DIST = path.join(ROOT, process.env["TESTING"] ? "dist-test" : "dist");
 const SOURCE = path.join(ROOT, "src");
 
 export interface BuildResult {

@@ -13,13 +13,13 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${PORT}` },
   webServer: {
     command: "node scripts/dev.ts",
-    env: { PORT: String(PORT), REFRESH: "off" },
+    env: { PORT: String(PORT), TESTING: "yes" },
     url: `http://localhost:${PORT}/christmas-game/`,
   },
   projects: [
     { name: "small phone", use: { ...devices["Pixel 7"], viewport: { width: 360, height: 640 } } },
     { name: "iPhone", use: { ...devices["iPhone 15"] } },
-    { name: "Firefox", use: { ...devices["Desktop Firefox"] } },
+    { name: "Firefox", workers: 1, use: { ...devices["Desktop Firefox"] } },
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
   ],
 });
