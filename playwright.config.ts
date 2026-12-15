@@ -13,7 +13,7 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${PORT}` },
   webServer: {
     command: "node scripts/dev.ts",
-    env: { PORT: String(PORT) },
+    env: { PORT: String(PORT), REFRESH: "off" },
     url: `http://localhost:${PORT}/christmas-game/`,
   },
   projects: [

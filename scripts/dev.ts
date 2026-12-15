@@ -7,6 +7,8 @@ import { spawn } from "node:child_process";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const PORT = Number(process.env["PORT"] ?? 4173);
+/** The tests switch this off, because a refresh would interrupt them. */
+const REFRESH = process.env["REFRESH"] !== "off";
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -20,7 +22,9 @@ const TYPES: Record<string, string> = {
   ".woff2": "font/woff2",
   ".pdf": "application/pdf",
 };
-const RELOAD = `<script>new EventSource("/__changes").onmessage=()=>location.reload()</script>`;
+const RELOAD = REFRESH
+  ? `<script>new EventSource("/__changes").onmessage=()=>location.reload()</script>`
+  : "";
 
 const browsers = new Set<http.ServerResponse>();
 
@@ -51,7 +55,7 @@ async function rebuild(): Promise<void> {
 }
 
 await build();
-for (const folder of ["content", "public", "src"])
+for (const folder of REFRESH ? ["content", "public", "src"] : [])
   fs.watch(path.join(ROOT, folder), { recursive: true }, () => {
     clearTimeout(timer);
     timer = setTimeout(() => void rebuild(), 200);
