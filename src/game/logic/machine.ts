@@ -65,8 +65,8 @@ export const suggestedRoom = (game: Game): RoomId | undefined =>
 export const hintsUsed = (game: Game): number =>
   Object.values(game.puzzles).reduce((sum, puzzle) => sum + puzzle.hints, 0);
 
-/** True when there is something to continue or to lose. */
-export const hasStarted = (game: Game): boolean => game.playedMs > 0 || keysFound(game) > 0;
+/** True when there is something to continue or to lose. The requests are drawn when a game starts. */
+export const hasStarted = (game: Game): boolean => game.requests.length > 0;
 
 /** An event that makes no sense on the current screen changes nothing. */
 export function next(game: Game, event: GameEvent): Game {

@@ -82,7 +82,8 @@ describe("the game flow", () => {
     expect(next(inHub, tick).playedMs).toBe(1000);
     const vaultOpen = play(fourKeys, { type: "enter", puzzle: "finale" }, { type: "solved" });
     expect(next(vaultOpen, tick)).toBe(vaultOpen);
-    expect(hasStarted(next(inHub, tick))).toBe(true);
+    // Also in the first second, before the clock has moved.
+    expect(hasStarted(inHub)).toBe(true);
     expect(hasStarted(newGame())).toBe(false);
   });
 

@@ -241,7 +241,7 @@ async function drag(page: Page, from: Locator, to: Locator): Promise<void> {
   await page.mouse.move(start.x + 30, start.y + 20);
   await page.mouse.down();
   await page.mouse.move(start.x + 40, start.y + 40, { steps: 3 });
-  const limit = page.viewportSize()!.height - 135;
+  const limit = page.viewportSize()!.height - 129;
   await expect(async () => {
     const target = (await to.boundingBox())!;
     const y = target.y + target.height / 2;
