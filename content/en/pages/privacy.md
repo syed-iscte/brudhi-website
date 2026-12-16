@@ -41,5 +41,3 @@ We only count your visits with your consent, and you can withdraw it at any time
 
 - Questions about this website: [bru-dhi@iscte-iul.pt](mailto:bru-dhi@iscte-iul.pt)
 - Data protection officer of Iscte: [dpo@iscte-iul.pt](mailto:dpo@iscte-iul.pt)
-
-If you are not satisfied with our answer, you can complain to the Portuguese data protection authority, the [CNPD](https://www.cnpd.pt).
