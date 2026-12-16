@@ -4,6 +4,9 @@ import { each, html, raw, rich, type Html } from "../html.ts";
 import { languagePrefix, type Context, type LayoutOptions, type PageOutput } from "../page.ts";
 import type { MenuItem } from "../schema.ts";
 
+/** One of the extra pages: content/en/pages/privacy.md */
+const PRIVACY = "/privacy/";
+
 /** The white frame that all pages except Home share. */
 export const frame = (content: Html, gutter = false): Html =>
   html`<div class="page-main${gutter && " page-main--gutter"}">
@@ -39,6 +42,7 @@ ${output.head}
 </head>
 <body class="page-${page.style}">
 <a class="skip-link" href="#content">${ui.skipToContent}</a>
+${site.googleAnalytics && cookieQuestion()}
 ${ctx.from(`content/${language.code}/menu.json`, header)}
 <main id="content">
 ${output.main}
@@ -58,6 +62,18 @@ ${ctx.from(`content/${language.code}/footer.json`, footer)}
 <meta property="og:image" content="${/^https?:/.test(image) ? image : absolute(image)}">
 <meta name="twitter:card" content="summary_large_image">
 ${options.translated.length > 1 && each(options.translated, (code) => html`<link rel="alternate" hreflang="${code}" href="${absolute(languagePrefix(code) + page.url.slice(1))}">`)}`;
+  }
+
+  /** Stays hidden until src/client/analytics.ts knows that the visitor has not answered yet. */
+  function cookieQuestion(): Html {
+    return html`<section class="cookie-question" aria-labelledby="cookie-title" tabindex="-1" data-analytics="${site.googleAnalytics}" hidden>
+<h2 id="cookie-title">${ui.cookieTitle}</h2>
+<p>${rich(ui.cookieText)} <a href="${ctx.href(PRIVACY)}">${ui.privacy}</a></p>
+<div class="cookie-buttons">
+<button type="button" value="accepted">${ui.cookieAccept}</button>
+<button type="button" value="rejected">${ui.cookieReject}</button>
+</div>
+</section>`;
   }
 
   function header(): Html {
@@ -124,7 +140,10 @@ ${each(footer.links, (link) => html`<a ${ctx.link(link.url)}>${link.label}</a>`)
 <a class="linkedin-badge notranslate" translate="no" aria-label="LinkedIn" ${ctx.link(footer.linkedin)}>in</a>
 </div>
 </div>
-<div class="site-copyright">${rich(footer.copyright)}</div>
+<div class="site-copyright">${rich(footer.copyright)}
+<p class="site-privacy"><a href="${ctx.href(PRIVACY)}">${ui.privacy}</a>
+${site.googleAnalytics && html`<button class="cookie-settings" type="button" hidden>${ui.cookieSettings}</button>`}</p>
+</div>
 </footer>`;
   }
 }

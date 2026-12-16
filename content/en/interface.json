@@ -13,5 +13,11 @@
   "backToHome": "Back to the homepage",
   "writtenBy": "Written by",
   "moreNews": "More news",
-  "download": "Download"
+  "download": "Download",
+  "cookieTitle": "May we count your visit?",
+  "cookieText": "We would like to see how many people visit our website, and which pages they read. We use an outside service for this. It only starts, and only sets cookies, if you accept.",
+  "cookieAccept": "Accept",
+  "cookieReject": "Reject",
+  "cookieSettings": "Cookie settings",
+  "privacy": "Privacy"
 }

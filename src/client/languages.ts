@@ -5,6 +5,8 @@
  * the choice in a cookie called "googtrans", so it stays on while visitors browse.
  * Nothing is loaded from Google until a visitor picks one of those languages.
  */
+import { deleteCookie } from "./cookies.ts";
+
 declare global {
   interface Window {
     googleTranslateElementInit?: () => void;
@@ -25,13 +27,7 @@ function rememberLanguage(code: string): void {
   document.cookie = `${COOKIE}=/${PAGE_LANGUAGE}/${code}; path=/; SameSite=Lax`;
 }
 
-function forgetLanguage(): void {
-  // Google stores copies for the parent domains too, so each one has to be removed.
-  const parts = location.hostname.split(".");
-  const domains = ["", ...parts.map((_, i) => `; domain=.${parts.slice(i).join(".")}`)];
-  for (const domain of domains)
-    document.cookie = `${COOKIE}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT${domain}`;
-}
+const forgetLanguage = (): void => deleteCookie(COOKIE);
 
 function startGoogleTranslate(codes: string[]): void {
   window.googleTranslateElementInit = () => {

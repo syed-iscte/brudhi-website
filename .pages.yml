@@ -1005,6 +1005,12 @@ content:
           - { name: writtenBy, label: 'News: before the author', type: string, required: true }
           - { name: moreNews, label: 'News: above older articles', type: string, required: true }
           - { name: download, label: Download button, type: string, required: true }
+          - { name: cookieTitle, label: 'Cookies: title', type: string, required: true }
+          - { name: cookieText, label: 'Cookies: text', type: text, required: true }
+          - { name: cookieAccept, label: 'Cookies: first button', type: string, required: true }
+          - { name: cookieReject, label: 'Cookies: second button', type: string, required: true }
+          - { name: cookieSettings, label: 'Cookies: button in the footer', type: string, required: true }
+          - { name: privacy, label: Link to the privacy page, type: string, required: true }
           - { name: skipToContent, label: Skip to the content (read aloud), type: string, required: true }
 
       # Feeds the list of pages in the link fields: the extra pages, and the fixed pages of the

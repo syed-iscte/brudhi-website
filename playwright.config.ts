@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 4180;
 
-/** Plays the Christmas game in real browsers: npm test */
+/** Plays the Christmas game, and checks the question about cookies, in real browsers: npm test */
 export default defineConfig({
   testDir: "tests",
   fullyParallel: true,

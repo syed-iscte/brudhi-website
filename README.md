@@ -372,9 +372,10 @@ All of these are in `content/en/`.
 | The Christmas game | the `christmas-game/` folder, explained in [`src/game/README.md`](src/game/README.md) |
 | The menu at the top | `menu.json` |
 | The purple footer | `footer.json` |
-| Small texts such as "Search", "Menu", or "Page not found" | `interface.json` |
+| Small texts such as "Search", "Menu", or "Page not found", and the question about cookies | `interface.json` |
+| The privacy page | `pages/privacy.md` |
 
-One more file, `content/site.json`, holds settings that are the same in every language: the contact email address, the logo, the language menu, and the old addresses that should keep working.
+One more file, `content/site.json`, holds settings that are the same in every language: the contact email address, the logo, the language menu, Google Analytics, and the old addresses that should keep working.
 
 Every page file starts with `seo`. That is the title and description that Google and social media show.
 
@@ -640,6 +641,27 @@ These steps are for the GitHub organisation of the institute. Replace `INSTITUTE
 
 To use `brudhi.iscte-iul.pt`, ask the ISCTE IT department to point it to `INSTITUTE.github.io` (a CNAME record), and enter it under **Settings > Pages > Custom domain**. Then run the workflow once more: **Actions > Publish website > Run workflow**. The addresses of the old WordPress website keep working, because `"redirects"` in `content/site.json` sends visitors to the new pages.
 
+### Count visits with Google Analytics
+
+The website asks every new visitor for permission first, because the law in Portugal requires it. Google Analytics only starts after a click on **Accept**. Without an ID in `content/site.json`, it is switched off and visitors see no question.
+
+1. Ask the ISCTE data protection officer to read `content/en/pages/privacy.md` and to approve the use of Google Analytics.
+2. Sign in to [Google Analytics](https://analytics.google.com) with an account of the team, and create a property. Choose Portugal as the country.
+3. Add a **Web** data stream with the address of the website, and copy the **Measurement ID**. It starts with `G-`.
+4. Paste it into `content/site.json`:
+
+   ```json
+   "googleAnalytics": "G-AB12CD34EF",
+   ```
+
+5. Check in the settings of Google Analytics that event data is kept for **2 months**, and that Google signals is off. The privacy page promises both.
+
+After a visit, open **Reports > Realtime** in Google Analytics to see it. Other reports take a day or two. Visitors who reject are not counted, so the real number of visits is higher. Visits on your own computer (`npm start`) are not counted either.
+
+The Christmas game is not measured, because it promises its players that it doesn't collect any data.
+
+Do you change what the website collects? Then change the privacy page as well.
+
 ## 10. Work on your own computer
 
 This is optional, but handy for larger changes, because you see the result immediately.
@@ -666,7 +688,7 @@ This is optional, but handy for larger changes, because you see the result immed
 | `npm run check` | Only checks the content |
 | `npm run build` | Checks everything and writes the finished website to `dist/` |
 | `npm run new-language -- pt` | Copies the English texts for a new translation |
-| `npm test` | Tests the Christmas game ([set it up once](src/game/README.md#run-it)) |
+| `npm test` | Tests the Christmas game and the question about cookies ([set it up once](src/game/README.md#run-it)) |
 
 ## 11. For developers
 
@@ -683,9 +705,9 @@ src/
   page.ts           links and pictures, shared by all templates
   templates/        the HTML of each page
   styles/           the CSS of each page; base.css has the colours, header, and footer
-  client/           what runs in the browser: menu, languages, search, form
+  client/           what runs in the browser: menu, languages, search, form, analytics
   game/             the Christmas game, with its own README
-tests/              plays the Christmas game in real browsers
+tests/              plays the Christmas game, and checks the question about cookies, in real browsers
 scripts/            local preview and new-language
 .github/workflows/  publishes the website
 .pages.yml          the forms of the visual editor
@@ -696,4 +718,4 @@ scripts/            local preview and new-language
 - **A new fixed page:** add it to `src/pages.ts`, and add a small file with its title and address to `content/en/pages/website/`. The visual editor suggests pages from that folder and from the extra pages.
 - **Links:** always use `ctx.link`, `ctx.href`, `ctx.file`, or `ctx.image` in templates. They check the address, and they make the website work in a sub-folder as well as on its own domain.
 - **`SITE_URL`:** set by the workflow. It is used for the sitemap, for search engines, and for `404.html`.
-- **Privacy:** there are no cookies and no requests to other companies, until a visitor chooses a language that uses Google Translate.
+- **Privacy:** there are no cookies and no requests to other companies, until a visitor accepts Google Analytics (`src/client/analytics.ts`) or chooses a language that uses Google Translate.

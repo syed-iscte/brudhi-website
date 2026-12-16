@@ -35,6 +35,8 @@ export async function buildSite(options: { checkOnly?: boolean } = {}): Promise<
   checkImageSizes(report);
   if (!loaded || !game) return failure(report);
   const { site, languages } = loaded;
+  // Only the published website counts visits. The tests and "npm start" use an ID that nobody has.
+  if (process.env["TESTING"] || (site.googleAnalytics && !siteUrl)) site.googleAnalytics = "G-0000000000";
 
   const assets = await buildAssets();
   for (const [name, text] of assets.files) files.set(`assets/${name}`, text);

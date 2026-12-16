@@ -48,6 +48,11 @@ export const siteSchema = z.strictObject({
   name: text,
   email: text.regex(/@/, "must be an email address"),
   formEndpoint: z.string().default(""),
+  /** Without this ID, the website does not use Google Analytics, and asks nothing about cookies. */
+  googleAnalytics: z
+    .string()
+    .regex(/^(G-[A-Z0-9]+)?$/, 'must be a Measurement ID that starts with "G-", such as "G-AB12CD34EF"')
+    .default(""),
   logo: image,
   favicon: image,
   shareImage: image,
@@ -88,6 +93,12 @@ export const contentSchemas = {
     writtenBy: text,
     moreNews: text,
     download: text,
+    cookieTitle: text,
+    cookieText: text,
+    cookieAccept: text,
+    cookieReject: text,
+    cookieSettings: text,
+    privacy: text,
   }),
 
   home: z.strictObject({
