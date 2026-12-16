@@ -37,7 +37,7 @@ Click **Cookie settings** at the bottom of any page, and choose again. If you re
 
 ## Your rights
 
-We only count your visits with your consent, and you can withdraw it at any time. You may also ask to see, correct, or delete your personal data, or object to its use.
+We only count your visits with your consent, and you can withdraw it at any time. You may also ask to see, correct, or delete your personal data, or object to its use. You also have the right to lodge a complaint with a data protection authority.
 
 - Questions about this website: [bru-dhi@iscte-iul.pt](mailto:bru-dhi@iscte-iul.pt)
 - Data protection officer of Iscte: [dpo@iscte-iul.pt](mailto:dpo@iscte-iul.pt)
