@@ -13,6 +13,7 @@ When you visit our website for the first time, we ask if we may count your visit
 If you accept, we use Google Analytics, a service of Google. It records:
 
 - the pages you open, the links you click, the files you download, and the words you type in our search box,
+- whether you scroll to the end of a page, and whether you start filling in our form, but not what you write in it,
 - how you found us, for example through a search engine or LinkedIn,
 - your approximate location, such as your city,
 - your type of device, your browser, and your language.
